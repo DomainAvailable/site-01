@@ -1,8 +1,8 @@
 name: Pull request
 
-# Development stage. Every pull request gets an infrastructure what-if and a preview site
-# on the non-production Static Web App. Nothing here can change production: the CI identity
-# can read and preview, and can fetch only the non-production deployment token.
+# Development stage. Every pull request gets a Bicep check and a preview site on the
+# non-production Static Web App. Nothing here can change production: the CI identity can
+# fetch only the non-production deployment token.
 
 on:
   pull_request:
@@ -22,47 +22,24 @@ env:
   SITE: stabyl
 
 jobs:
-  infra-plan:
-    # Fork pull requests get no Azure access.
-    if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+  infra-check:
+    # No Azure access. Azure what-if needs write permission, which CI must not have;
+    # Claude Code runs scripts/whatif.ps1 locally for pull requests that change infra/.
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Bicep lint
+      - name: Bicep lint and build
         run: |
           az bicep install
-          az bicep lint --file infra/site/main.bicep
-          az bicep lint --file infra/bootstrap/main.bicep
-
-      - uses: azure/login@v2
-        with:
-          client-id: ${{ vars.AZURE_CLIENT_ID_CI }}
-          tenant-id: ${{ vars.AZURE_TENANT_ID }}
-          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-
-      - name: What-if
-        run: |
-          {
-            echo "## Infrastructure what-if"
-            for stage in nonprod prod; do
-              echo
-              echo "### ${stage}"
-              echo '```'
-              az deployment group what-if \
-                --resource-group "rg-web-${SITE}-${stage}" \
-                --template-file infra/site/main.bicep \
-                --parameters "infra/site/${stage}.bicepparam" 2>&1 \
-                | sed 's/\x1b\[[0-9;]*m//g' || echo "what-if failed for ${stage}"
-              echo '```'
-            done
-          } > whatif.md
-          cat whatif.md >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Post what-if to the pull request
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh pr comment ${{ github.event.number }} --body-file whatif.md --edit-last --create-if-none
+          for f in infra/site/main.bicep infra/bootstrap/main.bicep; do
+            az bicep lint --file "$f"
+            az bicep build --file "$f" --stdout > /dev/null
+          done
+          for p in infra/site/*.bicepparam infra/bootstrap/*.bicepparam; do
+            az bicep build-params --file "$p" --stdout > /dev/null
+          done
 
   preview:
     if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
