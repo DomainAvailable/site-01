@@ -22,12 +22,18 @@ param githubOwner string
 @description('GitHub repository name.')
 param githubRepo string
 
+@description('Numeric ID of the GitHub owner. GitHub puts it in the OIDC subject, so a renamed or re-created owner cannot match.')
+param githubOwnerId string
+
+@description('Numeric ID of the GitHub repository.')
+param githubRepoId string
+
 var tags = {
   site: siteName
   managedBy: 'bicep'
   repo: '${githubOwner}/${githubRepo}'
 }
-var repoSubject = 'repo:${githubOwner}/${githubRepo}'
+var repoSubject = 'repo:${githubOwner}@${githubOwnerId}/${githubRepo}@${githubRepoId}'
 
 // Shared custom roles. The same definition is reused by every site (deterministic name).
 resource whatIfRole 'Microsoft.Authorization/roleDefinitions@2022-04-01' = {
@@ -92,7 +98,7 @@ module identities 'identities.bicep' = {
 }
 
 var readerRoleId = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'acdd72a7-3385-48ef-bd42-f606fba81ae7')
-var contributorRoleId = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'b24988ac-6180-42e3-a8c9-fab3c4c29fd5')
+var contributorRoleId = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'b24988ac-6180-42a0-ab88-20f7382dd24c')
 
 // Production identity: deploys infrastructure and content. Federated only to the GitHub
 // "production" environment, which requires Matt's approval.
