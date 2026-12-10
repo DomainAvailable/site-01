@@ -51,6 +51,13 @@ Known noise: `properties.stableInboundIP` and `properties.trafficSplitting` alwa
    az deployment sub create --location eastus2 --template-file infra/bootstrap/main.bicep --parameters infra/bootstrap/stabyl.bicepparam
    ```
 
+   On a new subscription, also register the resource providers (one time):
+
+   ```
+   az provider register --namespace Microsoft.Web --wait
+   az provider register --namespace Microsoft.Network --wait
+   ```
+
 3. Store the bootstrap outputs as repository **variables** (identifiers, not secrets): `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_CLIENT_ID_PROD`, `AZURE_CLIENT_ID_CI`.
 4. Create GitHub environments:
    - `production`: required reviewer Matt, deployment branches `main` only, "Allow administrators to bypass" off.
