@@ -49,6 +49,8 @@ jobs:
 
       - uses: ./.github/actions/build-site
         if: hashFiles('site/package.json') != ''
+        with:
+          noindex: 'true'
 
       - uses: azure/login@v2
         with:

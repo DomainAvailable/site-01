@@ -1,0 +1,156 @@
+---
+import { paras } from '../../lib/content.js';
+const { s } = Astro.props;
+const multiple = Math.max(1, Math.round(parseFloat(String(s.stat)) || 4));
+const people = Array.from({ length: multiple * 4 }, (_, i) => i < 4);
+---
+
+<section class="section work" aria-labelledby="work-title">
+  <div class="wrap work-grid">
+    <div class="work-copy">
+      <p class="eyebrow" data-reveal="fade">{s.eyebrow}</p>
+      <h2 id="work-title" data-reveal>{s.heading}</h2>
+      <div class="work-body d1" data-reveal>
+        {paras(s.body).map((p) => <p set:html={p} />)}
+      </div>
+    </div>
+
+    <div class="work-panel" data-reveal>
+      <div class="legend" aria-hidden="true">
+        <span class="key key-team">The team today</span>
+        <span class="key key-gap">The work left undone</span>
+      </div>
+      <ul class="bars">
+        {
+          s.work.map((w, i) => (
+            <li class:list={['bar-row', 'r' + i]}>
+              <span class="bar-label">{w}</span>
+              <span class="bar" aria-hidden="true">
+                <span class="bar-team" />
+                <span class="bar-gap" />
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="staff">
+        <p class="staff-stat">
+          <span class="staff-num">{s.stat}</span>
+          <span class="staff-label">{s['stat-label']}</span>
+        </p>
+        <div class="people" aria-hidden="true">
+          {
+            people.map((lit, i) => (
+              <svg viewBox="0 0 20 32" class:list={['person', lit ? 'lit' : 'ghost', 'p' + (i % 16)]}>
+                <circle cx="10" cy="6" r="5" />
+                <path d="M2 31v-9a8 8 0 0 1 16 0v9" />
+              </svg>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .work {
+    background: linear-gradient(180deg, var(--bg) 0%, #060a12 50%, var(--bg) 100%);
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: center;
+  }
+
+  .work-copy h2 { margin-bottom: 1.6rem; }
+  .work-body { color: var(--text-2); font-size: 1.08rem; max-width: 34rem; }
+
+  .work-panel {
+    padding: clamp(22px, 3vw, 36px);
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) + 4px);
+    background: radial-gradient(120% 100% at 0% 0%, rgba(15, 29, 51, 0.55), rgba(4, 6, 10, 0.3));
+  }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 24px; font-size: 0.78rem; color: var(--muted); }
+  .key { display: inline-flex; align-items: center; gap: 8px; }
+  .key::before { content: ''; width: 18px; height: 6px; border-radius: 3px; }
+  .key-team::before { background: var(--accent); }
+  .key-gap::before { background: repeating-linear-gradient(135deg, var(--line-strong) 0 3px, transparent 3px 6px); border: 1px solid var(--line-strong); }
+
+  .bars { margin: 0 0 32px; padding: 0; list-style: none; display: grid; gap: 18px; }
+  .bar-label { display: block; margin-bottom: 8px; font-size: 0.95rem; font-weight: 500; }
+
+  .bar {
+    display: flex;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .bar-team {
+    width: 25%;
+    background: linear-gradient(90deg, #0390b0, var(--accent));
+    box-shadow: 0 0 14px var(--accent-glow);
+    transform-origin: left;
+  }
+
+  .bar-gap {
+    flex: 1;
+    background: repeating-linear-gradient(135deg, rgba(160, 180, 205, 0.2) 0 3px, transparent 3px 7px);
+    transform-origin: left;
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .bar-team, .bar-gap { transform: scaleX(0); transition: transform 1.2s var(--ease); }
+    .bar-gap { transition-duration: 1.6s; }
+    .is-visible .bar-team, .is-visible .bar-gap { transform: scaleX(1); }
+    .is-visible .r1 span { transition-delay: 0.15s; }
+    .is-visible .r2 span { transition-delay: 0.3s; }
+    .is-visible .r3 span { transition-delay: 0.45s; }
+    .is-visible .r0 .bar-gap, .is-visible .r1 .bar-gap, .is-visible .r2 .bar-gap, .is-visible .r3 .bar-gap { transition-delay: 0.6s; }
+  }
+
+  .staff {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    align-items: center;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+
+  .staff-stat { margin: 0; max-width: 11rem; }
+  .staff-num { display: block; font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 600; line-height: 1; color: var(--accent); letter-spacing: -0.04em; }
+  .staff-label { display: block; margin-top: 6px; font-size: 0.82rem; color: var(--text-2); line-height: 1.4; }
+
+  .people { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px 6px; }
+  .person { width: 100%; max-width: 22px; height: auto; }
+  .person circle, .person path { fill: none; stroke-width: 1.5; }
+  .person.lit circle, .person.lit path { stroke: var(--accent); fill: rgba(2, 209, 253, 0.18); }
+  .person.ghost circle, .person.ghost path { stroke: var(--line-strong); stroke-dasharray: 2 2.5; }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .person.ghost { opacity: 0; transition: opacity 0.6s var(--ease); }
+    .is-visible .person.ghost { opacity: 1; }
+    .is-visible .p4 { transition-delay: 0.9s; } .is-visible .p5 { transition-delay: 0.95s; }
+    .is-visible .p6 { transition-delay: 1s; } .is-visible .p7 { transition-delay: 1.05s; }
+    .is-visible .p8 { transition-delay: 1.1s; } .is-visible .p9 { transition-delay: 1.15s; }
+    .is-visible .p10 { transition-delay: 1.2s; } .is-visible .p11 { transition-delay: 1.25s; }
+    .is-visible .p12 { transition-delay: 1.3s; } .is-visible .p13 { transition-delay: 1.35s; }
+    .is-visible .p14 { transition-delay: 1.4s; } .is-visible .p15 { transition-delay: 1.45s; }
+  }
+
+  @media (max-width: 900px) {
+    .work-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    .staff { grid-template-columns: 1fr; }
+  }
+</style>

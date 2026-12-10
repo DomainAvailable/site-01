@@ -1,0 +1,36 @@
+---
+import { paras } from '../lib/content.js';
+const { heading, body, button } = Astro.props;
+---
+
+<section class="section close" aria-labelledby="close-title">
+  <div class="close-glow" aria-hidden="true"></div>
+  <div class="wrap close-inner">
+    <h2 id="close-title" data-reveal>{heading}</h2>
+    {body && <div class="lead d1" data-reveal>{paras(body).map((p) => <p set:html={p} />)}</div>}
+    <a class="button d2" href="/contact/" data-reveal>{button} <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<style>
+  .close {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .close-glow {
+    position: absolute;
+    left: 50%;
+    bottom: -40%;
+    width: 120%;
+    height: 100%;
+    transform: translateX(-50%);
+    background: radial-gradient(50% 50% at 50% 50%, rgba(2, 209, 253, 0.12), transparent 70%);
+    pointer-events: none;
+  }
+
+  .close-inner { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .close h2 { max-width: 18ch; margin-bottom: 1.4rem; }
+  .close .lead { margin-bottom: 2.4rem; }
+</style>

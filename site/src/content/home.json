@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "title": "Stabyl | The secure infrastructure company",
+    "description": "Stabyl secures the infrastructure of mid-sized organizations by paying down technical debt, with AI agents guided by experienced engineers."
+  },
+  "sections": {
+    "hero": {
+      "eyebrow": "Stabyl, the secure infrastructure company",
+      "heading": "A storm is coming.",
+      "body": "AI is putting the power of a skilled attack team in anyone's hands. It is aimed at infrastructure that is years behind on its repairs. Stabyl exists to stand in the way.",
+      "scroll": "See what is coming"
+    },
+    "problem": {
+      "eyebrow": "The problem",
+      "heading": "Four forces are converging.",
+      "intro": "Each one alone would strain an IT team. Together they change what an attack costs, how many organizations it reaches, and how fast it lands.",
+      "forces": [
+        "Attackers scale: One attacker can now direct a swarm of AI agents that does the work of a hundred engineers. Time no longer limits an attack.",
+        "Reach widens: Agents probe thousands of organizations at once, including the mid-sized ones attackers used to skip.",
+        "Flaws multiply: Software flaws, and the patches that fix them, are growing faster than teams can install them. The backlog grows every month.",
+        "Debt opens the door: Most environments carry years of technical debt: outdated systems, missed patches and gaps in security coverage. That debt is the main way attackers get in."
+      ],
+      "peak": "40x",
+      "peak-label": "today's level of disruptive attacks at the peak, expected in late 2028",
+      "outcome": "The climb turns sharp around April 2027. Even the largest companies struggle to keep complex systems running. An average company, with a smaller team and older systems, has far less room to absorb a deliberate attack.",
+      "chart-note": "Illustrative curve from Stabyl's attack model."
+    },
+    "video": {
+      "heading": "What is coming, and how to be ready.",
+      "caption": "A two-minute look at the threat and the Stabyl answer."
+    },
+    "solution": {
+      "eyebrow": "The work",
+      "heading": "The answer is hard work, done everywhere.",
+      "body": "New tools will not close the gap on their own. The work that keeps attackers out is plain and constant: erasing technical debt, patching every layer at the speed of attackers, hardening systems with common sense, and putting the security tools already paid for to full use. Most teams know this. Few can staff it.",
+      "work": [
+        "Erase technical debt",
+        "Patch every layer, at attacker speed",
+        "Harden every system",
+        "Deploy the tools already owned"
+      ],
+      "stat": "4x",
+      "stat-label": "the staff most infrastructure teams would need to keep pace"
+    },
+    "help": {
+      "eyebrow": "How Stabyl helps",
+      "heading": "Attackers scale. Now so do we.",
+      "body": "Attackers use swarms of AI agents, each one working like an engineer. Stabyl applies the same approach to defense. A swarm of AI agents, guided and checked by experienced engineers, pays down technical debt and secures the environment faster than a human team could.",
+      "points": [
+        "Every change behind approval gates and change windows",
+        "Every fix verified: patch installed, vulnerability gone",
+        "Every agent action recorded and open to the client",
+        "Every client in an isolated environment"
+      ],
+      "legend-attack": "Attacking agents",
+      "legend-defend": "Stabyl agents"
+    },
+    "services": {
+      "eyebrow": "Services",
+      "heading": "One path to a stable state.",
+      "body": "Every Stabyl service sits on the same path. Most clients first come to know the estate, then fix it, then keep it stable. A client in the middle of an attack enters through incident recovery.",
+      "collect": "Know the estate.",
+      "correct": "Fix the estate.",
+      "protect": "Keep it stable.",
+      "projects": "One-time projects",
+      "managed": "Managed services",
+      "emergency": "Emergency",
+      "consulting": "Prefer expert people over a fixed outcome? Stabyl also offers architecture, engineering and fractional leadership."
+    },
+    "close": {
+      "heading": "The storm is still coming.",
+      "body": "Every weak point closed before it arrives is one less way in. Stabyl can help find them, fix them and keep them closed.",
+      "button": "Talk with Stabyl"
+    }
+  }
+}

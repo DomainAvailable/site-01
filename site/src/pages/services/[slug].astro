@@ -1,0 +1,212 @@
+---
+import Base from '../../layouts/Base.astro';
+import EstateGraphic from '../../components/EstateGraphic.astro';
+import Close from '../../components/Close.astro';
+import { getPage, products, productById, paras, inline, labelled, names, serviceUrl, stageNames, formNames } from '../../lib/content.js';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { id: p.id } }));
+}
+
+const { id } = Astro.props;
+const p = productById(id);
+const { meta, sections: s } = getPage(`services/${id}`);
+const home = getPage('home').sections;
+const steps = labelled(s.graphic.steps);
+const next = p.next.map(productById);
+const allStages = ['collect', 'correct', 'protect'];
+const stageLabel = p.form === 'consulting' ? 'All stages' : p.stages.map((x) => stageNames[x]).join(' and ');
+---
+
+<Base title={meta.title} description={meta.description}>
+  <section class="svc-hero" aria-labelledby="svc-title">
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow" data-reveal="fade">{stageLabel} · {formNames[p.form]}</p>
+      <h1 id="svc-title" data-reveal class="d1">{p.name}</h1>
+      <p class="svc-subtitle d2" data-reveal>{p.subtitle}</p>
+      <p class="svc-promise d3" data-reveal set:html={inline(s.intro.promise)} />
+      <ol class="path d4" data-reveal aria-label="Where this service sits on the path">
+        {allStages.map((st) => (
+          <li class:list={['path-stage', p.stages.includes(st) && 'is-on']}>
+            <span>{stageNames[st]}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section svc-graphic" aria-label="How it works">
+    <div class="wrap">
+      <div class="problem-row" data-reveal>
+        <p class="label">The problem</p>
+        <p class="problem-text" set:html={inline(s.intro.problem)} />
+      </div>
+      <div data-reveal="scale">
+        <EstateGraphic steps={steps} states={p.graphic} title={p.name} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section svc-overview" aria-labelledby="overview-title">
+    <div class="wrap overview-grid">
+      <h2 id="overview-title" data-reveal>Overview</h2>
+      <div class="overview-body d1" data-reveal>
+        {paras(s.overview.body).map((t) => <p set:html={t} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section svc-details" aria-labelledby="details-title">
+    <div class="wrap">
+      <h2 id="details-title" class="visually-hidden">Details</h2>
+      <div class="details">
+        <div class="detail detail-time" data-reveal>
+          <h3>Timing</h3>
+          <p set:html={inline(s.details.timeline)} />
+        </div>
+        <div class="detail detail-wide d1" data-reveal>
+          <h3>What Stabyl delivers</h3>
+          <ul>{s.details.delivers.map((d) => <li set:html={inline(d)} />)}</ul>
+        </div>
+        <div class="detail d2" data-reveal>
+          <h3>What Stabyl needs from you</h3>
+          <ul>{s.details.needs.map((d) => <li set:html={inline(d)} />)}</ul>
+        </div>
+        <div class="detail d3" data-reveal>
+          <h3>Not included</h3>
+          <p set:html={inline(s.details.excludes)} />
+        </div>
+      </div>
+
+      {
+        next.length > 0 && (
+          <div class="next" data-reveal>
+            <p class="label">Where it leads</p>
+            <div class="next-cards">
+              {next.map((n) => (
+                <a class="next-card" href={serviceUrl(n)}>
+                  <span class="next-name">{n.name}</span>
+                  <span class="next-sub">{n.subtitle}</span>
+                  <span class="next-arrow" aria-hidden="true">→</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <Close heading={home.close.heading} body={home.close.body} button={home.close.button} />
+</Base>
+
+<style>
+  .svc-hero {
+    position: relative;
+    padding: calc(var(--section) + 40px) 0 clamp(40px, 6vw, 72px);
+    overflow: hidden;
+    background: radial-gradient(90% 70% at 80% 0%, rgba(15, 29, 51, 0.7), transparent 70%);
+  }
+
+  .svc-hero h1 { font-size: clamp(2.6rem, 6vw, 5rem); margin-bottom: 0.4rem; }
+  .svc-subtitle { color: var(--steel); font-size: clamp(1.1rem, 1.6vw, 1.4rem); margin-bottom: 2rem; }
+  .svc-promise { max-width: 40rem; font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.4; color: var(--text); margin-bottom: 2.4rem; }
+
+  .path { display: flex; flex-wrap: wrap; gap: 0; margin: 0; padding: 0; list-style: none; }
+  .path-stage {
+    position: relative;
+    padding: 8px 26px 8px 16px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border: 1px solid var(--line);
+    margin-right: -1px;
+  }
+  .path-stage:first-child { border-radius: 999px 0 0 999px; }
+  .path-stage:last-child { border-radius: 0 999px 999px 0; }
+  .path-stage.is-on { color: var(--accent); border-color: rgba(2, 209, 253, 0.5); background: rgba(2, 209, 253, 0.07); z-index: 1; }
+
+  .svc-graphic { padding-top: clamp(24px, 4vw, 48px); }
+
+  .label {
+    margin: 0 0 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--steel);
+  }
+
+  .problem-row { display: grid; grid-template-columns: 200px 1fr; gap: 24px; margin-bottom: 32px; align-items: baseline; }
+  .problem-text { margin: 0; max-width: 46rem; color: var(--text-2); font-size: 1.12rem; }
+
+  .overview-grid { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(32px, 6vw, 96px); }
+  .overview-body { color: var(--text-2); font-size: 1.15rem; max-width: 44rem; }
+
+  .svc-details { padding-top: 0; }
+
+  .details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .detail {
+    padding: 26px 26px 28px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(15, 29, 51, 0.4), rgba(10, 20, 36, 0.15));
+  }
+
+  .detail-time { grid-column: 1 / 2; }
+  .detail-wide { grid-column: 2 / 4; grid-row: 1 / 3; }
+
+  .detail h3 { margin-bottom: 14px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+  .detail p { color: var(--text); font-size: 1.02rem; }
+  .detail-time p { font-size: 1.4rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+
+  .detail ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .detail li { position: relative; padding-left: 22px; color: var(--text-2); }
+  .detail li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 9px;
+    height: 10px;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: var(--accent);
+    opacity: 0.85;
+  }
+
+  .details > .detail:nth-child(3) { grid-column: 1 / 2; }
+  .details > .detail:nth-child(4) { grid-column: 1 / -1; }
+
+  .next { margin-top: clamp(56px, 8vw, 96px); }
+  .next-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+
+  .next-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 20px 48px 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: border-color 0.3s, background 0.3s, transform 0.3s var(--ease);
+  }
+  .next-card:hover { border-color: rgba(2, 209, 253, 0.55); background: rgba(2, 209, 253, 0.06); transform: translateY(-2px); }
+  .next-name { font-weight: 600; font-size: 1.08rem; }
+  .next-sub { color: var(--text-2); font-size: 0.9rem; }
+  .next-arrow { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); color: var(--accent); }
+
+  @media (max-width: 860px) {
+    .problem-row, .overview-grid { grid-template-columns: 1fr; }
+    .details { grid-template-columns: 1fr; }
+    .detail-time, .detail-wide, .details > .detail:nth-child(3), .details > .detail:nth-child(4) { grid-column: auto; grid-row: auto; }
+  }
+</style>

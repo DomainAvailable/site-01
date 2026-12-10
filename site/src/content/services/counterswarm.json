@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "title": "{{counterswarm}}: Full Infrastructure Managed Service | Stabyl",
+    "description": "Stabyl runs the infrastructure, securely, with a hundred-engineer team behind it. Servers, identity, backup, patching, monitoring, cloud and network."
+  },
+  "sections": {
+    "intro": {
+      "promise": "Stabyl runs the infrastructure, securely, with a hundred-engineer team behind it.",
+      "problem": "A lean team carries the whole estate, with key-person risk and a backlog that never shrinks. Hiring cannot keep pace with what the estate now needs."
+    },
+    "graphic": {
+      "steps": [
+        "Co-manage: The client's team keeps authority while agents carry the workload.",
+        "Take over: Stabyl takes ownership of operations, and the backlog is cleared.",
+        "Run: Patching, backup and monitoring run every day, at every layer.",
+        "Hold steady: The estate stays current and secure as new flaws appear."
+      ]
+    },
+    "overview": {
+      "body": "{{counterswarm}} is the end of the path. Stabyl takes ownership of on-premises or cloud infrastructure, run mostly by agents and guided by senior engineers and architects.\n\nIt can start co-managed, with the client's team keeping authority, and move to full operational ownership when the client is ready."
+    },
+    "details": {
+      "timeline": "60 to 90 days to onboard. 3-year term.",
+      "delivers": [
+        "Servers, virtualization and storage",
+        "Active Directory and identity",
+        "Backup operations, patching and monitoring",
+        "SIEM and XDR monitoring, through a partner",
+        "Data and analytics platforms",
+        "Cloud, network, messaging and collaboration"
+      ],
+      "needs": [
+        "An agreed scope and transition plan",
+        "Administrative access for the agreed scope",
+        "A named executive sponsor"
+      ],
+      "excludes": "Help desk and end-user devices, at launch."
+    }
+  }
+}

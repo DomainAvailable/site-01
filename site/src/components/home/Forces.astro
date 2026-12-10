@@ -1,0 +1,222 @@
+---
+import { inline, labelled, paras } from '../../lib/content.js';
+const { s } = Astro.props;
+const forces = labelled(s.forces);
+const peak = parseFloat(String(s.peak)) || 40;
+
+// Chart frame (SVG units).
+const W = 640, H = 400, L = 56, R = 24, T = 28, B = 48;
+const years = [2025, 2026, 2027, 2028, 2029];
+const x0 = 2025, x1 = 2029.6;
+const sx = (y) => L + ((y - x0) / (x1 - x0)) * (W - L - R);
+const ticks = [1, Math.round(peak / 4), Math.round(peak / 2), Math.round((peak * 3) / 4), Math.round(peak)];
+const sy = (v) => H - B - (v / (peak * 1.08)) * (H - T - B);
+---
+
+<section id="problem" class="section problem" aria-labelledby="problem-title">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal="fade">{s.eyebrow}</p>
+      <h2 id="problem-title" data-reveal>{s.heading}</h2>
+      <p class="lead d1" data-reveal set:html={inline(s.intro)} />
+    </div>
+
+    <div class="forces" data-forces data-peak={peak}>
+      <ol class="force-list" aria-label="The four forces. Select each to add it to the curve.">
+        {
+          forces.map((f, i) => (
+            <li class:list={['d' + (i + 1)]} data-reveal>
+              <button type="button" class="force" data-force={i} aria-pressed="false">
+                <span class="force-num" aria-hidden="true">0{i + 1}</span>
+                <span class="force-body">
+                  <span class="force-label">{f.label}</span>
+                  <span class="force-text" set:html={inline(f.text)} />
+                </span>
+                <span class="force-toggle" aria-hidden="true" />
+              </button>
+            </li>
+          ))
+        }
+      </ol>
+
+      <figure class="chart" data-reveal="scale">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="chart-title chart-desc" class="chart-svg">
+          <title id="chart-title">Disruptive attacks relative to today</title>
+          <desc id="chart-desc">
+            An illustrative curve. With all four forces combined it climbs sharply from April 2027 to about {peak} times today's level at a peak in late 2028.
+          </desc>
+          <defs>
+            <linearGradient id="area-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#02d1fd" stop-opacity="0.35" />
+              <stop offset="1" stop-color="#02d1fd" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          {ticks.map((t) => (
+            <g class="tick">
+              <line x1={L} x2={W - R} y1={sy(t)} y2={sy(t)} />
+              <text x={L - 12} y={sy(t) + 4} text-anchor="end">{t}x</text>
+            </g>
+          ))}
+          {years.map((y) => (
+            <text class="year" x={sx(y)} y={H - B + 26} text-anchor="middle">{y}</text>
+          ))}
+          <g class="marker">
+            <line x1={sx(2026.95)} x2={sx(2026.95)} y1={T} y2={H - B} />
+            <text x={sx(2026.95) - 8} y={T + 12} text-anchor="end">Today</text>
+          </g>
+          <g class="marker marker-turn">
+            <line x1={sx(2027.25)} x2={sx(2027.25)} y1={T + 24} y2={H - B} />
+            <text x={sx(2027.25) + 8} y={T + 36}>April 2027</text>
+          </g>
+          <path class="chart-area" data-area d="" />
+          <path class="chart-line" data-line d="" />
+          <g class="chart-peak" data-peak-marker>
+            <circle r="5" cx="0" cy="0" />
+            <text x="0" y="-16" text-anchor="middle" data-peak-label>1x</text>
+          </g>
+        </svg>
+        <figcaption>{s['chart-note']}</figcaption>
+      </figure>
+    </div>
+
+    <div class="outcome">
+      <p class="outcome-stat" data-reveal>
+        <span class="outcome-num">{s.peak}</span>
+        <span class="outcome-label">{s['peak-label']}</span>
+      </p>
+      <div class="outcome-text d1" data-reveal>
+        {paras(s.outcome).map((p) => <p set:html={p} />)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .problem { overflow: hidden; }
+
+  .forces {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+
+  .force-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+
+  .force {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 18px;
+    width: 100%;
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(15, 29, 51, 0.35), rgba(10, 20, 36, 0.15));
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.35s var(--ease), background 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  }
+
+  .force:hover { border-color: var(--line-strong); }
+
+  .force[aria-pressed='true'] {
+    border-color: rgba(2, 209, 253, 0.55);
+    background: linear-gradient(180deg, rgba(2, 209, 253, 0.08), rgba(10, 20, 36, 0.2));
+    box-shadow: 0 0 0 1px rgba(2, 209, 253, 0.08), 0 20px 50px rgba(2, 209, 253, 0.06);
+  }
+
+  .force-num {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding-top: 3px;
+    transition: color 0.3s;
+  }
+
+  .force[aria-pressed='true'] .force-num { color: var(--accent); }
+
+  .force-label { display: block; margin-bottom: 4px; font-weight: 600; font-size: 1.05rem; }
+  .force-text { display: block; color: var(--text-2); font-size: 0.93rem; line-height: 1.55; }
+
+  .force-toggle {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 50%;
+    transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+  }
+
+  .force[aria-pressed='true'] .force-toggle {
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: 0 0 16px var(--accent-glow);
+  }
+
+  .chart {
+    position: sticky;
+    top: 110px;
+    margin: 0;
+    padding: 20px 18px 14px;
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) + 4px);
+    background: radial-gradient(120% 90% at 70% 0%, rgba(15, 29, 51, 0.6), rgba(4, 6, 10, 0.4));
+  }
+
+  .chart-svg { width: 100%; height: auto; overflow: visible; }
+
+  .tick line { stroke: var(--line); stroke-width: 1; }
+  .tick text, .year { fill: var(--muted); font-size: 12px; font-family: var(--mono); }
+
+  .marker line { stroke: var(--line-strong); stroke-dasharray: 3 5; }
+  .marker text { fill: var(--steel); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .marker-turn line { stroke: rgba(2, 209, 253, 0.35); }
+  .marker-turn text { fill: var(--accent); }
+
+  .chart-area { fill: url(#area-fill); }
+  .chart-line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(2, 209, 253, 0.5)); }
+
+  .chart-peak circle { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
+  .chart-peak text { fill: var(--text); font-size: 15px; font-weight: 600; }
+
+  .chart figcaption { margin-top: 6px; color: var(--muted); font-size: 0.75rem; text-align: right; }
+
+  .outcome {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: end;
+    margin-top: clamp(72px, 10vw, 140px);
+  }
+
+  .outcome-stat { margin: 0; }
+
+  .outcome-num {
+    display: block;
+    font-size: clamp(5rem, 14vw, 11rem);
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    background: linear-gradient(180deg, #fff 0%, #6fdcf7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .outcome-label { display: block; max-width: 22rem; margin-top: 14px; color: var(--text-2); font-size: 1.05rem; }
+  .outcome-text { color: var(--text-2); font-size: 1.1rem; max-width: 36rem; }
+
+  @media (max-width: 900px) {
+    .forces, .outcome { grid-template-columns: 1fr; }
+    .chart { position: relative; top: 0; order: -1; }
+  }
+</style>
+
+<script>
+  import { startForces } from '../../scripts/forces.js';
+  const root = document.querySelector<HTMLElement>('[data-forces]');
+  if (root) startForces(root);
+</script>

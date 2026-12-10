@@ -1,0 +1,289 @@
+---
+// Interactive estate map. Each step applies a set of states (from products.json) to the map.
+import { buildEstate, hexPoints, VIEW } from '../lib/estate.js';
+import { inline } from '../lib/content.js';
+
+interface Props {
+  steps: { label: string; text: string }[];
+  states: string[][];
+  title: string;
+}
+const { steps, states, title } = Astro.props;
+const e = buildEstate();
+const legacy = e.clusters.find((c) => c.id === 'legacy').box;
+const count = Math.min(steps.length, states.length);
+---
+
+<figure class="estate-figure" data-estate data-states={JSON.stringify(states.slice(0, count))}>
+  <div class="estate-stage">
+    <svg class="estate st-none" viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} role="img" aria-labelledby="estate-title estate-live">
+      <title id="estate-title">{title}: how the work moves through an estate of systems</title>
+      <defs>
+        <radialGradient id="estate-glow" cx="50%" cy="50%" r="60%">
+          <stop offset="0" stop-color="#02d1fd" stop-opacity="0.16" />
+          <stop offset="1" stop-color="#02d1fd" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="sweep-grad" x1="0" x2="1">
+          <stop offset="0" stop-color="#02d1fd" stop-opacity="0" />
+          <stop offset="0.85" stop-color="#02d1fd" stop-opacity="0.18" />
+          <stop offset="1" stop-color="#02d1fd" stop-opacity="0.9" />
+        </linearGradient>
+      </defs>
+
+      <rect class="estate-glow" x="0" y="0" width={VIEW.w} height={VIEW.h} fill="url(#estate-glow)" />
+
+      <g class="cboxes">
+        {e.clusters.map((c) => (
+          <g class="cbox" data-c={c.id}>
+            <rect x={c.box.x} y={c.box.y} width={c.box.w} height={c.box.h} rx="14" />
+            <text x={c.box.x + 4} y={c.box.y - 8}>{c.label}</text>
+          </g>
+        ))}
+      </g>
+
+      <rect class="contain-box" x={legacy.x - 10} y={legacy.y - 10} width={legacy.w + 20} height={legacy.h + 20} rx="18" />
+      <text class="contain-label" x={legacy.x + legacy.w + 2} y={legacy.y + legacy.h + 26} text-anchor="end">Contained</text>
+
+      <g class="links">
+        {e.links.map((l) => <line class:list={['link', l.x && 'link-x']} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />)}
+      </g>
+
+      <path class="attack-path" d={e.attackPath} />
+      <g class="barrier" transform="translate(944 262)">
+        <line x1="-10" y1="-10" x2="10" y2="10" />
+        <line x1="10" y1="-10" x2="-10" y2="10" />
+      </g>
+
+      <g class="accounts">
+        {e.accounts.map((a) => (
+          <g class:list={['acct', a.stale && 'acct-stale']}>
+            <line x1={a.x} y1={a.y} x2={e.clusters[0].cx} y2={e.clusters[0].cy} />
+            <circle cx={a.x} cy={a.y} r="6" />
+          </g>
+        ))}
+      </g>
+
+      <g class="nodes">
+        {e.nodes.map((n) => (
+          <g
+            class="node"
+            data-c={n.cluster}
+            data-v={n.attrs.v}
+            data-vi={n.attrs.vi}
+            data-cert={n.attrs.cert}
+            data-legacy={n.attrs.legacy}
+            data-hidden={n.attrs.hidden}
+            data-x={n.attrs.x}
+          >
+            <polygon class="ring" points={hexPoints(n.x, n.y, 25)} />
+            <polygon class="hex" points={hexPoints(n.x, n.y)} />
+            <circle class="core" cx={n.x} cy={n.y} r="3.2" />
+            <path class="tick" d={`M ${n.x - 6} ${n.y} l 4 4 l 8 -9`} />
+          </g>
+        ))}
+      </g>
+
+      <g class="newnode">
+        <polygon class="ring" points={hexPoints(e.newNode.x, e.newNode.y, 25)} />
+        <polygon class="hex" points={hexPoints(e.newNode.x, e.newNode.y)} />
+        <text x={e.newNode.x} y={e.newNode.y - 32} text-anchor="middle">New</text>
+      </g>
+
+      <rect class="sweep" x="-240" y="0" width="240" height={VIEW.h} fill="url(#sweep-grad)" />
+
+      <g class="evidence" transform="translate(40 540)">
+        <rect x="0" y="-34" width="26" height="34" rx="3" />
+        <line x1="6" y1="-24" x2="20" y2="-24" />
+        <line x1="6" y1="-17" x2="20" y2="-17" />
+        <line x1="6" y1="-10" x2="15" y2="-10" />
+        <text x="36" y="-12">Evidence pack</text>
+      </g>
+    </svg>
+  </div>
+
+  <figcaption class="estate-steps">
+    <ol class="steps" data-steps>
+      {
+        steps.slice(0, count).map((s, i) => (
+          <li>
+            <button type="button" class="step" data-step={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+              <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="step-label">{s.label}</span>
+              <span class="step-bar" aria-hidden="true"><span /></span>
+            </button>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="step-text" id="estate-live" aria-live="polite" data-step-text>
+      {steps.map((s, i) => <span data-text={i} hidden={i !== 0} set:html={inline(s.text)} />)}
+    </p>
+  </figcaption>
+</figure>
+
+<style is:global>
+  .estate-figure {
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) + 6px);
+    background: radial-gradient(100% 90% at 50% 40%, rgba(15, 29, 51, 0.6), rgba(4, 6, 10, 0.7));
+    overflow: hidden;
+  }
+
+  .estate-stage { padding: clamp(8px, 2vw, 24px); }
+  .estate { width: 100%; height: auto; overflow: visible; }
+
+  .estate * { transition: fill 0.7s ease, stroke 0.7s ease, opacity 0.7s ease; }
+
+  /* Base: the unknown estate. */
+  .estate .node { opacity: 0.18; }
+  .estate .hex { fill: rgba(160, 180, 205, 0.03); stroke: rgba(160, 180, 205, 0.25); stroke-width: 1.4; }
+  .estate .ring { fill: none; stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 3 4; opacity: 0; }
+  .estate .core { fill: var(--accent); opacity: 0; }
+  .estate .tick { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+  .estate .link { stroke: rgba(160, 180, 205, 0.22); stroke-width: 1; opacity: 0; }
+  .estate .cbox rect { fill: rgba(160, 180, 205, 0.015); stroke: rgba(160, 180, 205, 0.12); stroke-dasharray: 2 5; opacity: 0; }
+  .estate .cbox text { fill: var(--muted); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0; }
+  .estate .estate-glow, .estate .contain-box, .estate .contain-label, .estate .attack-path, .estate .barrier,
+  .estate .acct, .estate .newnode, .estate .sweep, .estate .evidence { opacity: 0; }
+  .estate .contain-box { fill: rgba(2, 209, 253, 0.03); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 8 6; }
+  .estate .contain-label { fill: var(--accent); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
+  .estate .attack-path { fill: none; stroke: var(--risk); stroke-width: 2; stroke-dasharray: 6 6; }
+  .estate .barrier line { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+  .estate .acct line { stroke: rgba(160, 180, 205, 0.2); }
+  .estate .acct circle { fill: rgba(15, 29, 51, 0.9); stroke: var(--steel); stroke-width: 1.2; }
+  .estate .acct-stale circle { stroke: var(--risk); fill: var(--risk-soft); }
+  .estate .newnode .hex { fill: rgba(2, 209, 253, 0.08); stroke: var(--accent); stroke-dasharray: 4 3; }
+  .estate .newnode .ring { opacity: 1; }
+  .estate .newnode text { fill: var(--accent); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .estate .evidence rect { fill: rgba(2, 209, 253, 0.08); stroke: var(--accent); }
+  .estate .evidence line { stroke: var(--accent); stroke-width: 1.5; }
+  .estate .evidence text { fill: var(--accent); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; }
+
+  /* Discovery. */
+  .estate.st-partial .node:not([data-hidden]) { opacity: 1; }
+  .estate.st-partial .node:not([data-hidden]) .hex { stroke: rgba(160, 180, 205, 0.55); fill: rgba(15, 29, 51, 0.7); }
+  .estate.st-discovered .node { opacity: 1; }
+  .estate.st-discovered .hex { stroke: rgba(160, 180, 205, 0.5); fill: rgba(15, 29, 51, 0.75); }
+  .estate.st-discovered .cbox text { opacity: 1; }
+  .estate.st-mapped .link { opacity: 1; }
+  .estate.st-mapped .cbox rect { opacity: 1; }
+
+  /* Focus views. */
+  .estate.st-focus-certs .node:not([data-cert]),
+  .estate.st-focus-identity .node:not([data-c='identity']),
+  .estate.st-focus-design .node:not([data-c='network']):not([data-c='identity']),
+  .estate.st-focus-build .node:not([data-c='servers']):not([data-c='storage']) { opacity: 0.22; }
+  .estate.st-focus-certs [data-cert] .hex,
+  .estate.st-focus-identity [data-c='identity'] .hex,
+  .estate.st-focus-design :is([data-c='network'], [data-c='identity']) .hex,
+  .estate.st-focus-build :is([data-c='servers'], [data-c='storage']) .hex,
+  .estate.st-focus-all .hex { stroke: var(--accent); fill: rgba(2, 209, 253, 0.07); }
+  .estate.st-accounts .acct { opacity: 1; }
+  .estate.st-crypto [data-cert] .ring { opacity: 1; }
+
+  /* Exposure. */
+  .estate.st-vulns [data-v] .hex,
+  .estate.st-vulns-identity :is([data-vi], [data-cert]) .hex { fill: var(--risk-soft); stroke: var(--risk); }
+  .estate.st-plan:not(.st-vulns-identity) [data-v]:not([data-legacy]) .ring,
+  .estate.st-vulns-identity.st-plan :is([data-vi], [data-cert]) .ring { opacity: 1; }
+  .estate.st-compromised [data-x] .hex { fill: rgba(201, 113, 74, 0.32); stroke: var(--risk); }
+  .estate.st-compromised .link-x { stroke: rgba(201, 113, 74, 0.6); }
+  .estate.st-compromised .attack-path { opacity: 1; }
+
+  /* Repair. */
+  .estate.st-fixed-1 [data-v='1'] .hex,
+  .estate.st-fixed-2 [data-v='2']:not([data-legacy]) .hex,
+  .estate.st-fixed-all [data-v]:not([data-legacy]) .hex { fill: rgba(2, 209, 253, 0.12); stroke: var(--accent); }
+  .estate.st-fixed-1 [data-v='1'] .ring,
+  .estate.st-fixed-2 [data-v='2'] .ring,
+  .estate.st-fixed-all [data-v] .ring { opacity: 0; }
+  .estate.st-hardened [data-c='identity'] .hex { fill: rgba(2, 209, 253, 0.14); stroke: var(--accent); }
+  .estate.st-covered .core { opacity: 0.9; }
+  .estate.st-contained .contain-box, .estate.st-contained .contain-label { opacity: 1; }
+  .estate.st-contained [data-legacy] .hex { fill: rgba(15, 29, 51, 0.9); stroke: var(--steel); }
+  .estate.st-verified [data-v]:not([data-legacy]) .tick { opacity: 1; }
+  .estate.st-verified [data-v]:not([data-legacy]) .core { opacity: 0; }
+  .estate.st-rebuilt-identity [data-c='identity'][data-x] .hex,
+  .estate.st-rebuilt [data-x] .hex { fill: rgba(2, 209, 253, 0.12); stroke: var(--accent); }
+  .estate.st-rebuilt .link-x { stroke: rgba(2, 209, 253, 0.35); }
+  .estate.st-path-closed .attack-path { opacity: 0.25; }
+  .estate.st-path-closed .barrier { opacity: 1; }
+
+  /* Ongoing service. */
+  .estate.st-sweep .sweep { opacity: 1; }
+  .estate.st-new-node .newnode { opacity: 1; }
+  .estate.st-evidence .evidence { opacity: 1; }
+  .estate.st-co-managed :is([data-c='servers'], [data-c='storage']) .hex { stroke: var(--accent); }
+  .estate.st-managed .hex { stroke: var(--accent); }
+  .estate.st-managed .link { stroke: rgba(2, 209, 253, 0.3); }
+  .estate.st-steady .estate-glow { opacity: 1; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .estate.st-compromised .attack-path { animation: dash 1.2s linear infinite; }
+    .estate.st-sweep .sweep { animation: sweep 4s linear infinite; }
+    .estate.st-steady .estate-glow { animation: breathe 5s ease-in-out infinite; }
+  }
+
+  @keyframes dash { to { stroke-dashoffset: -24; } }
+  @keyframes sweep { from { transform: translateX(0); } to { transform: translateX(1240px); } }
+  @keyframes breathe { 50% { opacity: 0.5; } }
+
+  /* Step controls. */
+  .estate-steps {
+    padding: 18px clamp(16px, 2.4vw, 28px) 22px;
+    border-top: 1px solid var(--line);
+    background: rgba(4, 6, 10, 0.5);
+  }
+
+  .steps {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    padding: 10px 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-2);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.3s, color 0.3s, background 0.3s;
+  }
+
+  .step:hover { border-color: var(--line-strong); color: var(--text); }
+  .step[aria-pressed='true'] { border-color: rgba(2, 209, 253, 0.5); color: var(--text); background: rgba(2, 209, 253, 0.06); }
+  .step-num { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+  .step[aria-pressed='true'] .step-num { color: var(--accent); }
+  .step-label { font-size: 0.92rem; font-weight: 600; }
+
+  .step-bar { position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px; background: var(--line); border-radius: 1px; overflow: hidden; }
+  .step-bar span { display: block; height: 100%; width: 0; background: var(--accent); }
+  .step.is-done .step-bar span { width: 100%; }
+  .step.is-timing .step-bar span { animation: fill var(--step-ms, 4200ms) linear forwards; }
+
+  @keyframes fill { to { width: 100%; } }
+
+  .step-text { min-height: 3.2em; margin: 0; color: var(--text-2); font-size: 1rem; }
+
+  @media (max-width: 720px) {
+    .steps { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+
+<script>
+  import { startEstate } from '../scripts/estate.js';
+  document.querySelectorAll<HTMLElement>('[data-estate]').forEach(startEstate);
+</script>

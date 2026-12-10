@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "title": "{{counterswarm-rescue}}: Incident Recovery and Rebuild | Stabyl",
+    "description": "Rebuild after an attack, clean and stronger than before. Stabyl works alongside your incident response firm to restore identity, systems and coverage."
+  },
+  "sections": {
+    "intro": {
+      "promise": "Rebuild after an attack, clean and stronger than before.",
+      "problem": "The environment is down or compromised. The insurer's response team handles forensics, but the estate still needs to be rebuilt, and rebuilt secure."
+    },
+    "graphic": {
+      "steps": [
+        "Assess: Stabyl takes in the whole picture alongside the incident response firm.",
+        "Identity: The Active Directory forest is recovered and credentials are reset.",
+        "Rebuild: Servers are rebuilt or restored, and a resolved CMDB is built as the work goes.",
+        "Close: The path the attacker used is closed, and EDR covers every system.",
+        "Seal: A final scan, critical fixes, and systems that cannot be patched moved into a DMZ."
+      ]
+    },
+    "overview": {
+      "body": "{{counterswarm-rescue}} turns an incident into the start of debt paydown. Stabyl works alongside the client's incident response firm, which handles forensics, while Stabyl handles the rebuild. Detection and response come through a partner, so the client has one team for the whole recovery.\n\nEmergency changes run under tighter human approval than normal projects. Stabyl commits to the work rather than a recovery time, since speed depends on the client's systems and backups."
+    },
+    "details": {
+      "timeline": "1 to 4 weeks for the initial rebuild.",
+      "delivers": [
+        "Active Directory forest recovery and credential resets",
+        "Server rebuild or restore",
+        "EDR deployment, with SIEM through a partner",
+        "A resolved CMDB, built during recovery",
+        "The attacker's access path closed",
+        "A final vulnerability scan, with critical vulnerabilities resolved",
+        "Systems that cannot be patched moved into a DMZ",
+        "New service account and break-glass passwords stored securely"
+      ],
+      "needs": [
+        "Contact with the incident response firm and the insurer",
+        "Access to backups and rebuild media",
+        "A named decision maker available around the clock"
+      ],
+      "excludes": "Forensics, which the incident response firm handles."
+    }
+  }
+}
