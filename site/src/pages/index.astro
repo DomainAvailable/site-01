@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import Forces from '../components/home/Forces.astro';
+import VideoBlock from '../components/home/VideoBlock.astro';
+import Workload from '../components/home/Workload.astro';
+import Swarm from '../components/home/Swarm.astro';
+import ServiceIndex from '../components/home/ServiceIndex.astro';
+import Close from '../components/Close.astro';
+import { getPage } from '../lib/content.js';
+
+const { meta, sections: s } = getPage('home');
+---
+
+<Base title={meta.title} description={meta.description}>
+  <Hero s={s.hero} />
+  <Forces s={s.problem} />
+  <VideoBlock s={s.video} />
+  <Workload s={s.solution} />
+  <Swarm s={s.help} />
+  <ServiceIndex s={s.services} />
+  <Close heading={s.close.heading} body={s.close.body} button={s.close.button} />
+</Base>

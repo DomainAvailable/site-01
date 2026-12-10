@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "title": "{{fortify-discovery}}: CMDB and Vulnerability Assessment | Stabyl",
+    "description": "Know exactly what you have, how it connects, and what an attacker could use. A resolved CMDB, a mapped vulnerability scan and a remediation plan."
+  },
+  "sections": {
+    "intro": {
+      "promise": "Know exactly what you have, how it connects, and what an attacker could use.",
+      "problem": "The CMDB is incomplete or untrusted. Vulnerability reports list thousands of findings with no link to owners, dependencies or a plan."
+    },
+    "graphic": {
+      "steps": [
+        "Connect: Stabyl connects through a site-to-site VPN with read-only credentials.",
+        "Discover: Agents find every server, device, account and service they can reach.",
+        "Resolve: Duplicates and conflicts are resolved into one CMDB, with dependencies mapped.",
+        "Scan: Every resolved component is scanned, and each finding is tied to its CMDB item.",
+        "Plan: Every critical vulnerability gets a remediation plan, reviewed by an architect."
+      ]
+    },
+    "overview": {
+      "body": "{{fortify-discovery}} is where most clients start. Agents do the discovery and the mapping, and Stabyl's engineers review every result. The client ends with a CMDB it can trust and a plan it can act on.\n\nThe work makes no changes to the environment. When it ends, the client data is deleted and the environment is closed, unless the client moves on to a managed service."
+    },
+    "details": {
+      "timeline": "3 to 6 weeks.",
+      "delivers": [
+        "A resolved CMDB, ready to import into ServiceNow",
+        "A vulnerability scan of every resolved component, mapped to CMDB items",
+        "A remediation plan for every critical vulnerability",
+        "An access map showing where Stabyl could and could not reach",
+        "An application and dependency map",
+        "Quotes for {{fortify}} and {{sentinel}} in small, medium and large options"
+      ],
+      "needs": [
+        "Read-only credentials",
+        "Network access through a site-to-site VPN",
+        "A named contact",
+        "Signed rules of engagement"
+      ],
+      "excludes": "Changes to the environment. ServiceNow import or direct sync are separate add-ons."
+    }
+  }
+}

@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found | Stabyl" description="The page you asked for is not here.">
+  <section class="nf">
+    <div class="wrap">
+      <p class="eyebrow">404</p>
+      <h1>This page is not here.</h1>
+      <p class="lead">The address may be out of date. The home page and the services menu lead everywhere else.</p>
+      <a class="button" href="/">Back to the home page <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { min-height: 80svh; display: flex; align-items: center; padding: 160px 0 100px; }
+  .nf h1 { font-size: clamp(2.4rem, 5vw, 4rem); margin-bottom: 1.2rem; }
+  .nf .lead { margin-bottom: 2rem; }
+</style>

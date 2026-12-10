@@ -12,6 +12,47 @@ Source and infrastructure for `stabyl.ai`. A static site on Azure Static Web App
 | `.github/workflows/` | `pr.yml` (development), `staging.yml` (acceptance), `release.yml` (production). |
 | `scripts/` | Local helpers. `backup-to-onedrive.ps1` copies the working tree to OneDrive. |
 
+## The site
+
+Astro, static output. No page carries inline script or style, so the Content Security Policy in `site/public/staticwebapp.config.json` can stay strict (`script-src 'self'; style-src 'self'`).
+
+```
+cd site
+npm ci
+npm run dev        # http://localhost:4321
+npm run build      # site/dist
+npm run check      # after build: CSP-safe HTML, links, one h1, titles, alt text, page weight
+```
+
+| Path | What it holds |
+|---|---|
+| `site/src/content/` | Page text as JSON. Generated: do not edit by hand. |
+| `site/src/data/products.json` | Every product name, subtitle, URL, stage and graphic step. The only place a product name is set. |
+| `site/src/pages/` | Home, one template for all service pages, About, Contact, 404. |
+| `site/src/components/` | Page sections. `EstateGraphic` is the interactive map on each service page. |
+| `site/src/scripts/` | Browser scripts: hero storm, forces chart, agent swarms, estate steps, nav and reveals. |
+
+Previews and staging build with `PUBLIC_NOINDEX=true`, which adds a robots noindex tag. Production does not.
+
+### Editing page text
+
+Page text lives in the Stabyl vault, `50-Content/website/`, one Markdown file per page. `How to edit.md` there explains the format. Write `{{fortify}}` and similar tokens instead of product names, so a rename only changes `products.json`. To bring edits into the site:
+
+```
+cd site
+npm run import     # reads the vault folder, writes src/content/
+```
+
+Set `STABYL_CONTENT` or pass a path if the vault is somewhere else. The import warns about format problems and unknown tokens. Commit the regenerated JSON with the change.
+
+### Video
+
+The home page shows a placeholder until the video exists. Deliver 1920 × 1080, 16:9, H.264 MP4, under about 15 MB, with the opening frame as a still for the poster. Keep titles inside the 80% title-safe area. The video plays muted when half of it is on screen, with a sound toggle. Put it in `site/public/media/` and pass `src` and `poster` to `VideoBlock` in `site/src/pages/index.astro`. A video hosted elsewhere would need changes to the CSP and to `Cross-Origin-Embedder-Policy`.
+
+### Dependency audit
+
+`npm audit` reports moderate advisories in `css-what`, pulled in by `svgo` through Astro's image tooling. It runs at build time only; nothing from it ships to visitors. Revisit when Astro updates `svgo`.
+
 ## How a change reaches production
 
 1. **Development.** Claude Code works on a branch and opens a pull request into `staging`. The pull request gets its own preview URL and a Bicep check. If it changes `infra/`, Claude Code posts an infrastructure what-if on it (see below).

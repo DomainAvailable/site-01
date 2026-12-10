@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "title": "{{fortify}}: Tech Debt and Vulnerability Catch-up | Stabyl",
+    "description": "Clear the security backlog, verified, at a fixed price. Patching, identity hardening, security tool coverage and legacy containment."
+  },
+  "sections": {
+    "intro": {
+      "promise": "Clear the security backlog, verified, at a fixed price.",
+      "problem": "The backlog is known, and the team cannot staff it: unpatched systems, weak identity, missing protection and systems past end of life."
+    },
+    "graphic": {
+      "steps": [
+        "Plan: Fixes are grouped into waves that fit the client's change windows.",
+        "Patch: Agents patch operating systems and services, wave by wave, behind approval gates.",
+        "Harden: Stale accounts are removed, weak passwords found, and two-factor authentication enforced.",
+        "Cover: EDR and SIEM coverage reaches every system that needs it.",
+        "Contain: Systems that cannot be patched are sealed off behind controlled access.",
+        "Verify: A fix counts only when the patch is installed and the vulnerability is no longer detected."
+      ]
+    },
+    "overview": {
+      "body": "{{fortify}} does the work most teams never find the hours for. Agents carry the hands-on changes. A senior engineer schedules and supervises every wave, and an architect owns the design decisions. Every change is tested, can be rolled back, and is recorded.\n\nThe price assumes an average of up to 15 critical and high findings per system, in line with industry averages. Larger volumes go through a change order."
+    },
+    "details": {
+      "timeline": "60 to 120 days, in waves within the client's change windows.",
+      "delivers": [
+        "Operating system patching, and updates to running services where the client allows",
+        "EDR and SIEM coverage where needed, through Stabyl's partners",
+        "Identity hardening across Active Directory, local accounts and the identity provider",
+        "An end-of-life inventory with a containment plan",
+        "Every critical vulnerability resolved and verified",
+        "A before-and-after report and a record of every change"
+      ],
+      "needs": [
+        "A {{fortify-discovery}} or an equivalent current inventory",
+        "Change windows and an approval policy",
+        "Administrative access for the agreed scope",
+        "A named contact for each change window"
+      ],
+      "excludes": "Microsegmentation, legacy system DMZ and legacy platform exit are priced as separate variants."
+    }
+  }
+}

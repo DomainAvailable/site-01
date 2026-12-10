@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "title": "{{keymaster-discovery}}: Identity and Trust Assessment | Stabyl",
+    "description": "Find the weak points in identity and encryption before an attacker does. Certificates, Active Directory Tier 0, service accounts and a cryptographic inventory."
+  },
+  "sections": {
+    "intro": {
+      "promise": "Find the weak points in identity and encryption before an attacker does.",
+      "problem": "Certificates expire without warning. Accounts go stale and identity settings drift. Few teams know their exposure to shorter certificate lifetimes and post-quantum deadlines."
+    },
+    "graphic": {
+      "steps": [
+        "Certificates: Every certificate and certificate authority is found, with its owner and expiry date.",
+        "Tier 0: Active Directory is checked against hardening standards for its most privileged layer.",
+        "Accounts: Service accounts and other non-human identities are found and reviewed.",
+        "Cryptography: Algorithms and key lengths in use are inventoried against coming deadlines.",
+        "Plan: Findings are ranked, with a remediation plan and a quote to fix them."
+      ]
+    },
+    "overview": {
+      "body": "{{keymaster-discovery}} is a targeted engagement, separate from {{fortify-discovery}}. Stabyl examines the systems that hold trust together: certificate authorities, the websites and services the client names, Active Directory, service accounts and the identity provider.\n\nCertificate lifetimes drop to 100 days in March 2027 and to 47 days in 2029. Post-quantum deadlines follow. This assessment shows where the estate stands before those dates arrive."
+    },
+    "details": {
+      "timeline": "2 to 4 weeks.",
+      "delivers": [
+        "An inventory of certificates and certificate authorities, with owners and expiry dates",
+        "Active Directory Tier 0 findings",
+        "Service account and non-human identity findings",
+        "A cryptographic inventory",
+        "A prioritized remediation plan, with a quote for remediation"
+      ],
+      "needs": [
+        "Read-only access to Active Directory, the identity provider and certificate authorities",
+        "The list of websites and services to examine",
+        "A named contact",
+        "Signed rules of engagement"
+      ],
+      "excludes": "Changes to the environment. Remediation is quoted separately."
+    }
+  }
+}

@@ -1,0 +1,100 @@
+---
+import { paras, inline } from '../../lib/content.js';
+const { s } = Astro.props;
+---
+
+<section class="section help" aria-labelledby="help-title">
+  <div class="wrap help-grid">
+    <div class="help-copy">
+      <p class="eyebrow" data-reveal="fade">{s.eyebrow}</p>
+      <h2 id="help-title" data-reveal>{s.heading}</h2>
+      <div class="help-body d1" data-reveal>
+        {paras(s.body).map((p) => <p set:html={p} />)}
+      </div>
+      <ul class="points">
+        {s.points.map((p, i) => <li class:list={['d' + (i + 2)]} data-reveal set:html={inline(p)} />)}
+      </ul>
+    </div>
+
+    <figure class="swarm" data-reveal="scale">
+      <canvas data-swarm-canvas role="img" aria-label="Animation: attacking agents open weak points across an estate of systems, and Stabyl agents follow and seal each one."></canvas>
+      <figcaption class="swarm-legend">
+        <span class="lg lg-attack">{s['legend-attack']}</span>
+        <span class="lg lg-defend">{s['legend-defend']}</span>
+        <span class="lg lg-exposed">Weak point</span>
+        <span class="lg lg-sealed">Sealed</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .help { overflow: hidden; }
+
+  .help-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+    gap: clamp(40px, 6vw, 88px);
+    align-items: center;
+  }
+
+  .help-copy h2 { margin-bottom: 1.6rem; }
+  .help-body { color: var(--text-2); font-size: 1.08rem; }
+
+  .points { margin: 2rem 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  .points li {
+    position: relative;
+    padding-left: 28px;
+    color: var(--text);
+    font-size: 0.98rem;
+  }
+  .points li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.45em;
+    width: 12px;
+    height: 12px;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent-glow);
+  }
+
+  .swarm {
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) + 4px);
+    background: radial-gradient(100% 80% at 50% 50%, rgba(15, 29, 51, 0.55), rgba(4, 6, 10, 0.6));
+    overflow: hidden;
+  }
+
+  .swarm canvas { width: 100%; aspect-ratio: 4 / 3; }
+
+  .swarm-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    padding: 14px 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+
+  .lg { display: inline-flex; align-items: center; gap: 8px; }
+  .lg::before { content: ''; display: inline-block; }
+  .lg-attack::before { width: 0; height: 0; border-left: 8px solid var(--risk); border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+  .lg-defend::before { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
+  .lg-exposed::before, .lg-sealed::before { width: 11px; height: 12px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+  .lg-exposed::before { background: var(--risk); opacity: 0.7; }
+  .lg-sealed::before { background: var(--accent); opacity: 0.6; }
+
+  @media (max-width: 900px) {
+    .help-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  import { startSwarm } from '../../scripts/swarm.js';
+  const c = document.querySelector<HTMLCanvasElement>('[data-swarm-canvas]');
+  if (c) startSwarm(c);
+</script>

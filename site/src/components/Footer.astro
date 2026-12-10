@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-dark.png';
+import { products, serviceUrl, stageNames } from '../lib/content.js';
+
+const year = new Date().getFullYear();
+const groups = ['collect', 'correct', 'protect'].map((s) => ({
+  stage: s,
+  items: products.filter((p) => p.stages.includes(s) && p.form !== 'consulting' && p.stages[0] === s),
+}));
+---
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a href="/" aria-label="Stabyl home">
+        <Image src={logo} alt="Stabyl, secure infrastructure" width={180} widths={[180, 360]} sizes="180px" />
+      </a>
+      <p>Securing infrastructure by paying down technical debt.</p>
+    </div>
+    {
+      groups.map((g) => (
+        <div class="footer-col">
+          <h2 class="footer-head">{stageNames[g.stage]}</h2>
+          <ul>
+            {g.items.map((p) => (
+              <li><a href={serviceUrl(p)}>{p.name}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+    <div class="footer-col">
+      <h2 class="footer-head">Company</h2>
+      <ul>
+        <li><a href="/services/consulting/">Consulting</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <span>© {year} Stabyl</span>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    padding: 80px 0 36px;
+    border-top: 1px solid var(--line);
+    background: linear-gradient(180deg, var(--bg) 0%, #03050a 100%);
+    font-size: 0.9rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(4, 1fr);
+    gap: 40px;
+  }
+
+  .footer-brand img { width: 180px; margin-bottom: 18px; }
+  .footer-brand p { color: var(--muted); max-width: 18rem; }
+
+  .footer-head {
+    margin-bottom: 14px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--steel);
+  }
+
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { margin-bottom: 8px; }
+  a { color: var(--text-2); text-decoration: none; transition: color 0.2s; }
+  a:hover { color: var(--accent); }
+
+  .footer-base {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 860px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+</style>

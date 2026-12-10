@@ -1,0 +1,188 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../assets/brand/mark.png';
+import { products, serviceUrl } from '../lib/content.js';
+
+const path = Astro.url.pathname;
+---
+
+<header class="nav" aria-label="Site">
+  <nav class="nav-inner" aria-label="Main">
+    <a href="/" class="nav-home" aria-label="Stabyl home">
+      <Image src={mark} alt="" width={22} height={30} widths={[22, 44]} sizes="22px" loading="eager" />
+      <span class="nav-word" aria-hidden="true">STABYL</span>
+    </a>
+
+    <div class="nav-menu" data-menu>
+      <button type="button" class="nav-link" data-menu-button aria-expanded="false" aria-controls="menu-services">
+        Services <span class="chev" aria-hidden="true"></span>
+      </button>
+      <ul class="nav-list nav-list-services" id="menu-services" data-menu-list>
+        {
+          products.map((p) => (
+            <li>
+              <a href={serviceUrl(p)} aria-current={path.startsWith(serviceUrl(p)) ? 'page' : undefined}>
+                <span class="nav-item-name">{p.name}</span>
+                <span class="nav-item-sub">{p.subtitle}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="nav-menu" data-menu>
+      <button type="button" class="nav-link" data-menu-button aria-expanded="false" aria-controls="menu-more">
+        More <span class="chev" aria-hidden="true"></span>
+      </button>
+      <ul class="nav-list nav-list-more" id="menu-more" data-menu-list>
+        <li><a href="/about/" aria-current={path.startsWith('/about') ? 'page' : undefined}><span class="nav-item-name">About</span></a></li>
+        <li><a href="/contact/" aria-current={path.startsWith('/contact') ? 'page' : undefined}><span class="nav-item-name">Contact</span></a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    top: 14px;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    padding: 0 var(--gutter);
+    pointer-events: none;
+  }
+
+  .nav-inner {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 8px 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(6, 10, 16, 0.55);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    transition: background 0.4s var(--ease), border-color 0.4s var(--ease), transform 0.4s var(--ease);
+  }
+
+  .nav:global(.is-scrolled) .nav-inner {
+    background: rgba(6, 10, 16, 0.82);
+    border-color: var(--line-strong);
+  }
+
+  .nav-home {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 10px;
+    padding: 4px 4px;
+    text-decoration: none;
+  }
+
+  .nav-home img { width: 22px; height: auto; }
+
+  .nav-word {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    color: var(--text);
+  }
+
+  .nav-menu { position: relative; }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-2);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.25s, background 0.25s;
+  }
+
+  .nav-link:hover,
+  .nav-menu:global(.is-open) .nav-link {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .chev {
+    width: 7px;
+    height: 7px;
+    margin-top: -3px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.25s var(--ease), margin 0.25s;
+  }
+
+  .nav-menu:global(.is-open) .chev { transform: rotate(-135deg); margin-top: 3px; }
+
+  .nav-list {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    min-width: 220px;
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    background: rgba(7, 11, 18, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -6px);
+    transition: opacity 0.22s var(--ease), transform 0.22s var(--ease), visibility 0.22s;
+  }
+
+  .nav-list-services { width: min(380px, calc(100vw - 32px)); }
+
+  .nav-menu:global(.is-open) .nav-list,
+  .nav-menu:focus-within .nav-list {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+
+  .nav-list a {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .nav-list a:hover,
+  .nav-list a:focus-visible { background: rgba(2, 209, 253, 0.08); outline: none; }
+
+  .nav-list a[aria-current='page'] .nav-item-name { color: var(--accent); }
+
+  .nav-item-name { font-size: 0.92rem; font-weight: 600; color: var(--text); }
+  .nav-item-sub { font-size: 0.8rem; color: var(--muted); }
+
+  @media (max-width: 520px) {
+    .nav-word { display: none; }
+    .nav-home { margin-right: 2px; }
+    .nav-link { padding: 9px 12px; }
+    .nav-menu { position: static; }
+    .nav-inner { position: relative; }
+    .nav-list { left: 50%; width: calc(100vw - 32px); }
+  }
+</style>
