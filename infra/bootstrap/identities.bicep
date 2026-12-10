@@ -5,7 +5,7 @@ param siteName string
 param location string
 param tags object
 
-@description('"repo:<owner>/<repo>"')
+@description('"repo:<owner>@<ownerId>/<repo>@<repoId>"')
 param repoSubject string
 
 var issuer = 'https://token.actions.githubusercontent.com'
