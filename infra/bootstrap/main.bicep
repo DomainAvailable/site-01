@@ -22,12 +22,18 @@ param githubOwner string
 @description('GitHub repository name.')
 param githubRepo string
 
+@description('Numeric ID of the GitHub owner. GitHub puts it in the OIDC subject, so a renamed or re-created owner cannot match.')
+param githubOwnerId string
+
+@description('Numeric ID of the GitHub repository.')
+param githubRepoId string
+
 var tags = {
   site: siteName
   managedBy: 'bicep'
   repo: '${githubOwner}/${githubRepo}'
 }
-var repoSubject = 'repo:${githubOwner}/${githubRepo}'
+var repoSubject = 'repo:${githubOwner}@${githubOwnerId}/${githubRepo}@${githubRepoId}'
 
 // Shared custom roles. The same definition is reused by every site (deterministic name).
 resource whatIfRole 'Microsoft.Authorization/roleDefinitions@2022-04-01' = {
