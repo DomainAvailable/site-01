@@ -1,0 +1,54 @@
+name: Staging
+
+# Acceptance stage. A push to the staging branch deploys to the "staging" environment of the
+# non-production Static Web App. Its URL stays the same between releases.
+
+on:
+  push:
+    branches: [staging]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: staging
+  cancel-in-progress: true
+
+env:
+  SITE: stabyl
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/build-site
+        if: hashFiles('site/package.json') != ''
+
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID_CI }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Fetch non-production deployment token
+        id: token
+        if: hashFiles('site/package.json') != ''
+        run: |
+          token=$(az staticwebapp secrets list --name "swa-${SITE}-nonprod" --resource-group "rg-web-${SITE}-nonprod" --query properties.apiKey -o tsv)
+          echo "::add-mask::$token"
+          echo "value=$token" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy to staging
+        if: hashFiles('site/package.json') != ''
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ steps.token.outputs.value }}
+          action: upload
+          app_location: site/dist
+          skip_app_build: true
+          skip_api_build: true
+          deployment_environment: staging

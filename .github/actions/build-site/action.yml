@@ -1,0 +1,22 @@
+name: Build site
+description: Install, check and build the site in site/ into site/dist.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 24
+        cache: npm
+        cache-dependency-path: site/package-lock.json
+    - name: Install
+      shell: bash
+      working-directory: site
+      run: npm ci
+    - name: Build
+      shell: bash
+      working-directory: site
+      run: npm run build
+    - name: Checks (links, HTML, accessibility, page weight)
+      shell: bash
+      working-directory: site
+      run: npm run check --if-present

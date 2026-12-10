@@ -1,0 +1,68 @@
+name: Release
+
+# Production stage. A push to main runs one job in the GitHub "production" environment.
+# The job waits until Matt approves it in GitHub. Only that environment can sign in as the
+# production Azure identity, so infrastructure and content changes both pass the same gate.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+env:
+  SITE: stabyl
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.static_web_app_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID_PROD }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy infrastructure
+        run: |
+          for stage in nonprod prod; do
+            az deployment group create \
+              --name "site-${GITHUB_SHA::7}" \
+              --resource-group "rg-web-${SITE}-${stage}" \
+              --template-file infra/site/main.bicep \
+              --parameters "infra/site/${stage}.bicepparam" \
+              --output none
+          done
+
+      - uses: ./.github/actions/build-site
+        if: hashFiles('site/package.json') != ''
+
+      - name: Fetch production deployment token
+        id: token
+        if: hashFiles('site/package.json') != ''
+        run: |
+          token=$(az staticwebapp secrets list --name "swa-${SITE}-prod" --resource-group "rg-web-${SITE}-prod" --query properties.apiKey -o tsv)
+          echo "::add-mask::$token"
+          echo "value=$token" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy site to production
+        id: deploy
+        if: hashFiles('site/package.json') != ''
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ steps.token.outputs.value }}
+          action: upload
+          app_location: site/dist
+          skip_app_build: true
+          skip_api_build: true

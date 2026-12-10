@@ -1,0 +1,8 @@
+node_modules/
+site/dist/
+site/.astro/
+*.log
+.env
+.env.*
+infra/**/*.json
+!infra/**/bicepconfig.json
