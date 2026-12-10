@@ -38,6 +38,8 @@ Azure's what-if needs write permission on the resources it previews. The CI iden
 
 It checks out the pull request into a temporary folder, runs what-if against both resource groups with the local Azure CLI login, and posts the result on the pull request.
 
+Known noise: `properties.stableInboundIP` and `properties.trafficSplitting` always show as removed on the Static Web Apps. Azure sets them; deployments do not change them.
+
 ## One-time setup (Matt)
 
 1. Create the GitHub repository (public) and set the owner in `infra/bootstrap/stabyl.bicepparam`.
