@@ -34,6 +34,23 @@ jobs:
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
+      - name: What-if (recorded in the run summary)
+        run: |
+          {
+            echo "## Infrastructure what-if before deploy"
+            for stage in nonprod prod; do
+              echo
+              echo "### ${stage}"
+              echo '```'
+              az deployment group what-if \
+                --resource-group "rg-web-${SITE}-${stage}" \
+                --template-file infra/site/main.bicep \
+                --parameters "infra/site/${stage}.bicepparam" 2>&1 \
+                | sed 's/\x1b\[[0-9;]*m//g'
+              echo '```'
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Deploy infrastructure
         run: |
           for stage in nonprod prod; do
