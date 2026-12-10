@@ -49,6 +49,9 @@ resource swa 'Microsoft.Web/staticSites@2024-04-01' = {
     stagingEnvironmentPolicy: previewEnvironments ? 'Enabled' : 'Disabled'
     allowConfigFileUpdates: true
     publicNetworkAccess: 'Enabled'
+    // Declared to match what Azure sets, so what-if shows no change. Deploys use a token fetched at run time.
+    provider: 'None'
+    deploymentAuthPolicy: 'DeploymentToken'
   }
 }
 
