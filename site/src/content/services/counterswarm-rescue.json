@@ -17,7 +17,7 @@
       ]
     },
     "overview": {
-      "body": "{{counterswarm-rescue}} turns an incident into the start of debt paydown. Stabyl works alongside the client's incident response firm, which handles forensics, while Stabyl handles the rebuild. Detection and response come through a partner, so the client has one team for the whole recovery.\n\nEmergency changes run under tighter human approval than normal projects. Stabyl commits to the work rather than a recovery time, since speed depends on the client's systems and backups."
+      "body": "{{counterswarm-rescue}} turns an incident into the start of debt paydown. Stabyl works alongside the client's incident response firm, which handles forensics, while Stabyl handles the rebuild on the [Stabyl platform](/framework/). Detection and response come through a partner, so the client has one team for the whole recovery.\n\nEmergency changes run under tighter human approval than normal projects. Stabyl commits to the work rather than a recovery time, since speed depends on the client's systems and backups."
     },
     "details": {
       "timeline": "1 to 4 weeks for the initial rebuild.",

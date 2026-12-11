@@ -1,0 +1,302 @@
+---
+// Architecture of the Stabyl Framework. Each component is a button that opens a short explanation.
+// Components come from the vault as "Name: explanation" lists, one list per group.
+import { paras, labelled } from '../../lib/content.js';
+const { s, roles = [] } = Astro.props;
+const g = (k) => labelled(s[k] ?? []);
+const [team, harness] = g('agents');
+---
+
+<section class="section arch-sec" aria-labelledby="arch-title">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal="fade">{s.eyebrow}</p>
+      <h2 id="arch-title" data-reveal>{s.heading}</h2>
+      <div class="lead d1" data-reveal>{paras(s.body).map((p) => <p set:html={p} />)}</div>
+    </div>
+
+    <div class="arch" data-arch data-reveal>
+      <div class="arch-row arch-people">
+        <p class="grp-label">People</p>
+        <div class="nodes">
+          {g('people').map((c) => <button type="button" class="node node-people" data-node data-text={c.text}>{c.label}</button>)}
+        </div>
+      </div>
+
+      <div class="arch-cell">
+        <p class="cell-label"><span class="cell-dot" aria-hidden="true"></span>Dedicated client cell <span class="cell-sub">One per client. Nothing shared.</span></p>
+
+        <div class="cell-grid">
+          <div class="side side-left">
+            <p class="grp-label">Knowledge</p>
+            {g('knowledge').map((c) => <button type="button" class="node" data-node data-text={c.text}>{c.label}</button>)}
+          </div>
+
+          <div class="core">
+            <div class="core-row">
+              <p class="grp-label">Control</p>
+              <div class="nodes">
+                {g('control').map((c) => <button type="button" class="node" data-node data-text={c.text}>{c.label}</button>)}
+              </div>
+            </div>
+
+            <div class="flow" aria-hidden="true"><span></span></div>
+
+            <div class="harness">
+              <button type="button" class="node node-harness" data-node data-text={harness?.text}>{harness?.label}</button>
+              <button type="button" class="node node-team" data-node data-text={team?.text}>
+                <span class="team-name">{team?.label}</span>
+                <span class="team-roles" aria-hidden="true">
+                  {roles.map((r) => <span class="role-chip">{r}</span>)}
+                </span>
+              </button>
+            </div>
+
+            <div class="flow" aria-hidden="true"><span></span></div>
+
+            <div class="core-row">
+              <p class="grp-label">Safety</p>
+              <div class="nodes">
+                {g('safety').map((c) => <button type="button" class="node node-safe" data-node data-text={c.text}>{c.label}</button>)}
+              </div>
+            </div>
+
+            <div class="flow" aria-hidden="true"><span></span></div>
+
+            <div class="core-row">
+              <p class="grp-label">Tools and access</p>
+              <div class="nodes">
+                {g('tools').map((c) => <button type="button" class="node" data-node data-text={c.text}>{c.label}</button>)}
+              </div>
+            </div>
+          </div>
+
+          <div class="side side-right">
+            <p class="grp-label">Records</p>
+            {g('records').map((c) => <button type="button" class="node node-rec" data-node data-text={c.text}>{c.label}</button>)}
+          </div>
+        </div>
+      </div>
+
+      <div class="flow flow-out" aria-hidden="true"><span></span></div>
+
+      <div class="arch-row arch-estate">
+        <div class="nodes">
+          {g('estate').map((c, i) => <button type="button" class:list={['node', i === 0 ? 'node-tunnel' : 'node-estate']} data-node data-text={c.text}>{c.label}</button>)}
+        </div>
+      </div>
+    </div>
+
+    <dialog class="arch-dialog" data-arch-dialog aria-labelledby="arch-dialog-title">
+      <h3 id="arch-dialog-title" data-dialog-title></h3>
+      <p data-dialog-text></p>
+      <button type="button" class="dialog-close" data-dialog-close aria-label="Close">×</button>
+    </dialog>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/architecture.js';
+</script>
+
+<style>
+  .arch-sec { position: relative; overflow: hidden; }
+
+  .arch { max-width: 1060px; margin: 0 auto; }
+
+  .grp-label {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .nodes { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+  .node {
+    position: relative;
+    padding: 12px 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: rgba(10, 20, 36, 0.85);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s var(--ease), box-shadow 0.2s;
+  }
+  .node::after {
+    content: '';
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.55;
+  }
+  .node:hover, .node:focus-visible {
+    border-color: var(--accent);
+    background: rgba(2, 209, 253, 0.08);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(2, 209, 253, 0.12);
+  }
+  .node[aria-expanded='true'] { border-color: var(--accent); background: rgba(2, 209, 253, 0.12); }
+
+  .arch-row { text-align: center; }
+  .arch-people { margin-bottom: 18px; }
+  .node-people { border-style: dashed; }
+
+  .arch-cell {
+    position: relative;
+    padding: 26px clamp(14px, 2.4vw, 28px) 28px;
+    border: 1px solid rgba(2, 209, 253, 0.4);
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(2, 209, 253, 0.05), rgba(2, 209, 253, 0.01));
+  }
+
+  .cell-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 22px;
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .cell-sub { color: var(--muted); letter-spacing: 0.04em; text-transform: none; font-weight: 500; }
+  .cell-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+
+  .cell-grid {
+    display: grid;
+    grid-template-columns: minmax(150px, 0.8fr) minmax(0, 2.4fr) minmax(150px, 0.8fr);
+    gap: clamp(14px, 2vw, 26px);
+    align-items: stretch;
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 12px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(4, 6, 10, 0.4);
+  }
+  .side .node { width: 100%; }
+  .side-right .node { border-color: rgba(160, 180, 205, 0.22); }
+
+  .core { display: flex; flex-direction: column; text-align: center; }
+  .core-row { padding: 0; }
+
+  .flow { position: relative; height: 26px; }
+  .flow span {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(var(--accent-glow), var(--accent-glow)) center / 1px 100% no-repeat;
+    opacity: 0.6;
+  }
+  .flow span::after {
+    content: '';
+    position: absolute;
+    left: -2px;
+    top: 0;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .flow span::after { animation: flow 1.8s linear infinite; }
+  }
+  @keyframes flow { from { top: 0; opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } to { top: calc(100% - 5px); opacity: 0; } }
+
+  .harness {
+    position: relative;
+    padding: 30px 16px 16px;
+    border: 1px dashed rgba(2, 209, 253, 0.55);
+    border-radius: 16px;
+  }
+  .node-harness {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 14px;
+    border-color: rgba(2, 209, 253, 0.55);
+    background: #071019;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  .node-harness:hover, .node-harness:focus-visible { transform: translateX(-50%) translateY(-2px); }
+
+  .node-team { width: 100%; padding: 16px; }
+  .team-name { display: block; margin-bottom: 12px; font-size: 1rem; }
+  .team-roles { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .role-chip {
+    padding: 3px 10px;
+    border: 1px solid rgba(2, 209, 253, 0.3);
+    border-radius: 999px;
+    color: var(--text-2);
+    font-size: 0.74rem;
+    font-weight: 500;
+  }
+
+  .node-safe { border-color: rgba(2, 209, 253, 0.45); }
+
+  .flow-out { height: 34px; }
+  .node-tunnel { border-style: dashed; }
+  .node-estate { padding: 14px 26px; }
+
+  .arch-dialog {
+    width: min(460px, calc(100vw - 32px));
+    padding: 28px 28px 24px;
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+    background: #070c14;
+    color: var(--text);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  }
+  .arch-dialog::backdrop { background: rgba(2, 4, 8, 0.6); backdrop-filter: blur(3px); }
+  .arch-dialog[open] { animation: pop 0.22s var(--ease); }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+  .arch-dialog h3 { margin: 0 0 10px; padding-right: 28px; font-size: 1.2rem; }
+  .arch-dialog p { margin: 0; color: var(--text-2); line-height: 1.6; }
+  .dialog-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-2);
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .dialog-close:hover { color: var(--text); border-color: var(--accent); }
+
+  @media (max-width: 860px) {
+    .cell-grid { grid-template-columns: 1fr; }
+    .side { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    .side .grp-label { width: 100%; text-align: center; }
+    .side .node { width: auto; }
+    .side-left { order: 2; }
+    .core { order: 1; }
+    .side-right { order: 3; }
+  }
+</style>

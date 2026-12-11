@@ -31,6 +31,7 @@ const rows = [
       <p class="eyebrow" data-reveal="fade">{s.eyebrow}</p>
       <h2 id="services-title" data-reveal>{s.heading}</h2>
       <div class="lead d1" data-reveal>{paras(s.body).map((p) => <p set:html={p} />)}</div>
+      {s['framework-link'] && <a class="text-link d2" data-reveal href="/framework/">{s['framework-link']} <span class="arrow" aria-hidden="true">→</span></a>}
     </div>
 
     <div class="index">

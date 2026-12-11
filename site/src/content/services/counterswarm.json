@@ -16,7 +16,7 @@
       ]
     },
     "overview": {
-      "body": "Infrastructure and security are separate topics in many environments. In this new world, they cannot be. {{counterswarm}} seeks to cover all the services needed to ensure a stable environment, which includes both operating the systems, and protecting them, under one continuous service.\n\nThe Stabyl platform deploys AI agents, with specialties in every infrastructure silo. These agents are guided by senior engineers and architects. Their activities recorded, gated, and under guardrails. Our AI agents can perform the work of large infrastructure and security teams, at a fraction of the cost."
+      "body": "Infrastructure and security are separate topics in many environments. In this new world, they cannot be. {{counterswarm}} seeks to cover all the services needed to ensure a stable environment, which includes both operating the systems, and protecting them, under one continuous service.\n\nThe [Stabyl platform](/framework/) deploys AI agents, with specialties in every infrastructure silo. These agents are guided by senior engineers and architects. Their activities recorded, gated, and under guardrails. Our AI agents can perform the work of large infrastructure and security teams, at a fraction of the cost."
     },
     "details": {
       "timeline": "60 to 90 days to onboard. 3-year term.",
