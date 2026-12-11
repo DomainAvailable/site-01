@@ -119,6 +119,15 @@ p:last-child { margin-bottom: 0; }
   line-height: 1.6;
 }
 
+/* Title above an infographic. */
+.fig-title {
+  margin: 0 0 14px;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
 .section-head { max-width: 52rem; margin-bottom: clamp(48px, 7vw, 88px); }
 .section-head h2 { margin-bottom: 1.5rem; }
 

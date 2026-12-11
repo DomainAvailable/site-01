@@ -28,7 +28,7 @@
         "A remediation plan for every critical vulnerability",
         "An access map showing where Stabyl could and could not reach",
         "An application and dependency map",
-        "Quotes for {{fortify}} and {{sentinel}} in small, medium and large options"
+        "Quotes for {{fortify}} and {{counterswarm}} in small, medium and large options"
       ],
       "needs": [
         "Read-only credentials",

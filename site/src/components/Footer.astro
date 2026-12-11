@@ -1,13 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo-dark.png';
-import { products, serviceUrl, stageNames } from '../lib/content.js';
+import { products, serviceUrl } from '../lib/content.js';
 
 const year = new Date().getFullYear();
-const groups = ['collect', 'correct', 'protect'].map((s) => ({
-  stage: s,
-  items: products.filter((p) => p.stages.includes(s) && p.form !== 'consulting' && p.stages[0] === s),
-}));
+const services = products.filter((p) => p.form !== 'consulting');
 ---
 
 <footer class="footer">
@@ -18,18 +15,14 @@ const groups = ['collect', 'correct', 'protect'].map((s) => ({
       </a>
       <p>Securing infrastructure by paying down technical debt.</p>
     </div>
-    {
-      groups.map((g) => (
-        <div class="footer-col">
-          <h2 class="footer-head">{stageNames[g.stage]}</h2>
-          <ul>
-            {g.items.map((p) => (
-              <li><a href={serviceUrl(p)}>{p.name}</a></li>
-            ))}
-          </ul>
-        </div>
-      ))
-    }
+    <div class="footer-col">
+      <h2 class="footer-head">Services</h2>
+      <ul>
+        {services.map((p) => (
+          <li><a href={serviceUrl(p)}>{p.name}</a></li>
+        ))}
+      </ul>
+    </div>
     <div class="footer-col">
       <h2 class="footer-head">Company</h2>
       <ul>
@@ -55,7 +48,7 @@ const groups = ['collect', 'correct', 'protect'].map((s) => ({
 
   .footer-grid {
     display: grid;
-    grid-template-columns: 1.6fr repeat(4, 1fr);
+    grid-template-columns: 2fr 1fr 1fr;
     gap: 40px;
   }
 

@@ -10,31 +10,31 @@
     },
     "graphic": {
       "steps": [
-        "Co-manage: The client's team keeps authority while agents carry the workload.",
-        "Take over: Stabyl takes ownership of operations, and the backlog is cleared.",
-        "Run: Patching, backup and monitoring run every day, at every layer.",
-        "Hold steady: The estate stays current and secure as new flaws appear."
+        "Collect: Every system is found and mapped, on premises and in the cloud. Much of the estate is behind on its patches, and legacy systems still reach identity.",
+        "Correct: Agents fan out across the estate and bring every system current. Legacy systems are walled off from the rest.",
+        "Protect: Agents stay on watch. When a new flaw appears, part of the swarm moves to it and closes it."
       ]
     },
     "overview": {
-      "body": "{{counterswarm}} is the end of the path. Stabyl takes ownership of on-premises or cloud infrastructure, run mostly by agents and guided by senior engineers and architects.\n\nIt can start co-managed, with the client's team keeping authority, and move to full operational ownership when the client is ready."
+      "body": "Infrastructure and security are separate topics in many environments. In this new world, they cannot be. {{counterswarm}} seeks to cover all the services needed to ensure a stable environment, which includes both operating the systems, and protecting them, under one continuous service.\n\nThe Stabyl platform deploys AI agents, with specialties in every infrastructure silo. These agents are guided by senior engineers and architects. Their activities recorded, gated, and under guardrails. Our AI agents can perform the work of large infrastructure and security teams, at a fraction of the cost."
     },
     "details": {
       "timeline": "60 to 90 days to onboard. 3-year term.",
       "delivers": [
-        "Servers, virtualization and storage",
-        "Active Directory and identity",
-        "Backup operations, patching and monitoring",
-        "SIEM and XDR monitoring, through a partner",
+        "Patching and continuous vulnerability scanning of all services",
+        "SIEM and XDR monitoring",
+        "Backup operations and monitoring",
+        "Monitoring and observability",
+        "Cloud, servers, storage, network, data",
         "Data and analytics platforms",
-        "Cloud, network, messaging and collaboration"
+        "Messaging and collaboration"
       ],
       "needs": [
-        "An agreed scope and transition plan",
         "Administrative access for the agreed scope",
-        "A named executive sponsor"
+        "Change management at the speed of todays vulnerabilities",
+        "Support from your team to connect, identify, and understand the environment"
       ],
-      "excludes": "Help desk and end-user devices, at launch."
+      "excludes": "Help desk, application support, and other IT functions. Stabyl covers the run and protection of the infrastructure. Provisioning, changes, and facilitating decommission is still handled by your team. Architecture, redundancy, and resiliency are a share focus."
     }
   }
 }

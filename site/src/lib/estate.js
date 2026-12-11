@@ -6,11 +6,12 @@ export const VIEW = { w: 1000, h: 600 };
 
 const CLUSTERS = [
   { id: 'identity', label: 'Identity', cx: 200, cy: 150, cols: 3, rows: 2 },
-  { id: 'apps', label: 'Applications', cx: 790, cy: 140, cols: 4, rows: 2 },
-  { id: 'network', label: 'Network', cx: 480, cy: 300, cols: 3, rows: 2 },
+  { id: 'cloud', label: 'Cloud', cx: 492, cy: 112, cols: 3, rows: 2 },
+  { id: 'apps', label: 'Applications', cx: 795, cy: 140, cols: 4, rows: 2 },
+  { id: 'network', label: 'Network', cx: 480, cy: 312, cols: 3, rows: 2 },
   { id: 'servers', label: 'Servers', cx: 790, cy: 420, cols: 5, rows: 3 },
   { id: 'storage', label: 'Storage and backup', cx: 210, cy: 440, cols: 3, rows: 2 },
-  { id: 'legacy', label: 'Legacy', cx: 480, cy: 515, cols: 3, rows: 1 },
+  { id: 'legacy', label: 'Legacy', cx: 480, cy: 520, cols: 3, rows: 1 },
 ];
 
 const R = 17;          // hexagon radius
@@ -53,7 +54,7 @@ export function buildEstate() {
   for (const c of CLUSTERS) {
     if (c.id !== 'network') links.push([hubs[c.id], hubs.network]);
   }
-  links.push([hubs.apps, hubs.servers], [hubs.servers, hubs.storage], [hubs.identity, hubs.apps], [hubs.legacy, hubs.servers]);
+  links.push([hubs.apps, hubs.servers], [hubs.servers, hubs.storage], [hubs.cloud, hubs.apps], [hubs.legacy, hubs.servers]);
   for (const n of nodes) {
     if (n.id !== hubs[n.cluster] && r() < 0.35) links.push([n.id, hubs[n.cluster]]);
   }
@@ -68,7 +69,7 @@ export function buildEstate() {
     } else if (roll < 0.22) a.v = '1';
     else if (roll < 0.38) a.v = '2';
     if (n.cluster === 'identity' && r() < 0.6) a.vi = '1';
-    if ((n.cluster === 'apps' || n.cluster === 'network') && r() < 0.55) a.cert = '1';
+    if ((n.cluster === 'apps' || n.cluster === 'network' || n.cluster === 'cloud') && r() < 0.55) a.cert = '1';
     if (n.cluster === 'identity' && r() < 0.5) a.cert = '1';
     if (r() < 0.32) a.hidden = '1';
     if (n.cluster === 'identity' || (n.cluster === 'servers' && r() < 0.6) || (n.cluster === 'storage' && r() < 0.4)) a.x = '1';
@@ -83,13 +84,15 @@ export function buildEstate() {
     return { x: idc.cx + Math.cos(ang) * 112, y: idc.cy + Math.sin(ang) * 82, stale: i % 3 === 0 };
   });
 
-  // A system that appears later, caught by ongoing discovery.
-  const newNode = { x: 905, y: 285 };
-
   // The attacker's way in: from outside to a server, through the network edge.
   const attackPath = `M 1000 250 C 930 250, 900 330, ${byId[hubs.servers].x} ${byId[hubs.servers].y}`;
 
+  // Legacy systems still trusted by identity: the link Counterswarm cuts when it walls legacy off.
+  const li = byId[hubs.legacy];
+  const id = byId[hubs.identity];
+  const legacyLink = `M ${li.x} ${li.y} C ${li.x - 220} ${li.y - 10}, ${id.x + 40} ${id.y + 170}, ${id.x} ${id.y}`;
+
   const linkLines = links.map(([a, b]) => ({ x1: byId[a].x, y1: byId[a].y, x2: byId[b].x, y2: byId[b].y, x: byId[a].attrs.x && byId[b].attrs.x }));
 
-  return { nodes, links: linkLines, clusters: CLUSTERS, accounts, newNode, attackPath, hubs };
+  return { nodes, links: linkLines, clusters: CLUSTERS, accounts, attackPath, legacyLink, hubs };
 }

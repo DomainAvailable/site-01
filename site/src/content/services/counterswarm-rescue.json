@@ -10,11 +10,10 @@
     },
     "graphic": {
       "steps": [
-        "Assess: Stabyl takes in the whole picture alongside the incident response firm.",
-        "Identity: The Active Directory forest is recovered and credentials are reset.",
-        "Rebuild: Servers are rebuilt or restored, and a resolved CMDB is built as the work goes.",
-        "Close: The path the attacker used is closed, and EDR covers every system.",
-        "Seal: A final scan, critical fixes, and systems that cannot be patched moved into a DMZ."
+        "Assess: Stabyl takes in the whole picture alongside the incident response firm. Red systems are infected or carry a backdoor, and identity is compromised.",
+        "Secure: Agents take infected systems offline, recover identity and reset credentials, and close the path the attacker used.",
+        "Recover: Offline systems are rebuilt or restored, then every remaining system is brought current.",
+        "Protect: Agents stay on watch, and close each new flaw as it appears."
       ]
     },
     "overview": {
