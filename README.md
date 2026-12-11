@@ -45,9 +45,14 @@ npm run import     # reads the vault folder, writes src/content/
 
 Set `STABYL_CONTENT` or pass a path if the vault is somewhere else. The import warns about format problems and unknown tokens. Commit the regenerated JSON with the change.
 
-### Video
+### Service graphics
 
-The home page shows a placeholder until the video exists. Deliver 1920 × 1080, 16:9, H.264 MP4, under about 15 MB, with the opening frame as a still for the poster. Keep titles inside the 80% title-safe area. The video plays muted when half of it is on screen, with a sound toggle. Put it in `site/public/media/` and pass `src` and `poster` to `VideoBlock` in `site/src/pages/index.astro`. A video hosted elsewhere would need changes to the CSP and to `Cross-Origin-Embedder-Policy`.
+Each service page has an estate map with its stages as tabs. Stage names and text come from the `graphic` section of the page's vault file. Two kinds:
+
+- **Scripted** (`"script"` in `products.json`: Counterswarm, Fortify, Rescue). Stages animate node by node in `site/src/scripts/estate.js`, with Stabyl agents drawn on a canvas over the map. The number of stages is fixed by the script, so keep the vault step count the same.
+- **Class-based** (`"graphic"` in `products.json`: Discovery, Keymaster, Consulting). Each stage applies a list of state classes styled in `EstateGraphic.astro`.
+
+Stages play in turn while the map is on screen. Choosing a tab stops the autoplay. With reduced motion, each tab shows its end state.
 
 ### Dependency audit
 

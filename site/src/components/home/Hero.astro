@@ -63,7 +63,9 @@ const { s } = Astro.props;
 
   .hero h1 {
     max-width: 12ch;
-    margin-bottom: 2rem;
+    /* Room for descenders: background-clip text paints only inside the box. */
+    padding-bottom: 0.14em;
+    margin-bottom: calc(2rem - 0.14em);
     font-weight: 600;
     background: linear-gradient(180deg, #ffffff 30%, #9fb0c6 100%);
     -webkit-background-clip: text;

@@ -17,6 +17,7 @@ const { s } = Astro.props;
     </div>
 
     <figure class="swarm" data-reveal="scale">
+      <p class="fig-title swarm-title">{s['chart-title']}</p>
       <canvas data-swarm-canvas role="img" aria-label="Animation: attacking agents open weak points across an estate of systems, and Stabyl agents follow and seal each one."></canvas>
       <figcaption class="swarm-legend">
         <span class="lg lg-attack">{s['legend-attack']}</span>
@@ -68,6 +69,7 @@ const { s } = Astro.props;
     overflow: hidden;
   }
 
+  .swarm-title { margin: 0; padding: 16px 20px 0; }
   .swarm canvas { width: 100%; aspect-ratio: 4 / 3; }
 
   .swarm-legend {

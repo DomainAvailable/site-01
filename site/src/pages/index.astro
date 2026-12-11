@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
 import Forces from '../components/home/Forces.astro';
-import VideoBlock from '../components/home/VideoBlock.astro';
+import Headlines from '../components/home/Headlines.astro';
 import Workload from '../components/home/Workload.astro';
 import Swarm from '../components/home/Swarm.astro';
 import ServiceIndex from '../components/home/ServiceIndex.astro';
@@ -15,7 +15,7 @@ const { meta, sections: s } = getPage('home');
 <Base title={meta.title} description={meta.description}>
   <Hero s={s.hero} />
   <Forces s={s.problem} />
-  <VideoBlock s={s.video} />
+  <Headlines s={s.headlines} />
   <Workload s={s.solution} />
   <Swarm s={s.help} />
   <ServiceIndex s={s.services} />

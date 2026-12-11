@@ -5,7 +5,8 @@ const W = 640, H = 400, L = 56, R = 24, T = 28, B = 48;
 const X0 = 2025, X1 = 2029.6;
 
 export function startForces(root) {
-  const peak = parseFloat(root.dataset.peak) || 40;
+  const peak = parseFloat(root.dataset.peak) || 29;
+  const top = parseFloat(root.dataset.top) || peak * 1.08;
   const buttons = [...root.querySelectorAll('[data-force]')];
   const line = root.querySelector('[data-line]');
   const area = root.querySelector('[data-area]');
@@ -15,7 +16,7 @@ export function startForces(root) {
 
   const a = Math.pow(peak, 1 / buttons.length) - 1;
   const sx = (t) => L + ((t - X0) / (X1 - X0)) * (W - L - R);
-  const sy = (v) => H - B - (v / (peak * 1.08)) * (H - T - B);
+  const sy = (v) => H - B - (v / (top * 1.04)) * (H - T - B);
 
   // Shape of the threat over time: slow growth, a sharp climb from April 2027, a peak in late 2028.
   const logistic = (t, c, k) => 1 / (1 + Math.exp(-(t - c) / k));

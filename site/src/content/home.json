@@ -1,13 +1,13 @@
 {
   "meta": {
     "title": "Stabyl | The secure infrastructure company",
-    "description": "Stabyl secures the infrastructure of mid-sized organizations by paying down technical debt, with AI agents guided by experienced engineers."
+    "description": "Stabyl secures the infrastructure of organizations by leveraging AI agents to pay down technical debt and deploy security tools, at a speed that stops the attacks."
   },
   "sections": {
     "hero": {
       "eyebrow": "Stabyl, the secure infrastructure company",
       "heading": "A storm is coming.",
-      "body": "AI is putting the power of a skilled attack team in anyone's hands. It is aimed at infrastructure that is years behind on its repairs. Stabyl exists to stand in the way.",
+      "body": "AI is putting the power of a skilled attack team in anyone's hands. It is aimed at infrastructure that is years behind on its repairs. Outages and data loss will climb exponentially. Stabyl stands in the way.",
       "scroll": "See what is coming"
     },
     "problem": {
@@ -16,31 +16,55 @@
       "intro": "Each one alone would strain an IT team. Together they change what an attack costs, how many organizations it reaches, and how fast it lands.",
       "forces": [
         "Attackers scale: One attacker can now direct a swarm of AI agents that does the work of a hundred engineers. Time no longer limits an attack.",
-        "Reach widens: Agents probe thousands of organizations at once, including the mid-sized ones attackers used to skip.",
-        "Flaws multiply: Software flaws, and the patches that fix them, are growing faster than teams can install them. The backlog grows every month.",
-        "Debt opens the door: Most environments carry years of technical debt: outdated systems, missed patches and gaps in security coverage. That debt is the main way attackers get in."
+        "Reach widens: Agents probe thousands of systems at once, across a wider breadth of skillsets than a lonely engineer has, finding any way in.",
+        "Vulnerabilities multiply: Vulnerabilities and patches that fix them, are growing faster than teams can install them. The backlog grows every month, new emergencies are getting ignored.",
+        "Debt opens the door: Most environments carry years of outdated systems, missed patches and gaps in security coverage. This technical debt is the main way attackers get in."
       ],
-      "peak": "40x",
-      "peak-label": "today's level of disruptive attacks at the peak, expected in late 2028",
-      "outcome": "The climb turns sharp around April 2027. Even the largest companies struggle to keep complex systems running. An average company, with a smaller team and older systems, has far less room to absorb a deliberate attack.",
-      "chart-note": "Illustrative curve from Stabyl's attack model."
+      "peak": "~29x",
+      "peak-label": "number of predicted outages compared to today in late 2028",
+      "outcome": "Our forecast: By April 2027 the outage rate curves upward drastically. Even the largest companies will struggle to keep complex systems running. An average company, with a smaller team and older systems, will be hit worse. Outages will begin to have real impact on peoples lives.",
+      "chart-title": "Predicted increase in daily outages",
+      "chart-note": "Predicted attacks as a multiple of 2025 baseline."
     },
-    "video": {
-      "heading": "What is coming, and how to be ready.",
-      "caption": "A two-minute look at the threat and the Stabyl answer."
+    "headlines": {
+      "title": "Headlines from the next two years",
+      "note": "Illustrative. All company and place names are fictional.",
+      "items": [
+        "Outage: Thistledown Dental Group restores patient portal after weekend outage",
+        "Leak: Harlow & Pike Insurance confirms customer emails were exposed",
+        "Outage: Quarrytown Logistics tracking site down for a second day",
+        "Ransomware: Delcourt County schools cancel classes after network attack",
+        "Leak: Tellivex Telecom data on 4 million customers posted online",
+        "Ransomware: Pellridge Manufacturing halts three plants",
+        "Outage: Brackenfield Credit Union online banking offline after breach",
+        "Ransomware: Corvane Health postpones surgeries as systems go dark",
+        "Outage: Skyvale Air grounds flights after booking system failure",
+        "Leak: Quillon Payroll records for 2 million workers for sale",
+        "Ransomware: Fennick Pharmacy cannot fill prescriptions in six states",
+        "Outage: Quillon Payroll outage leaves 300,000 workers unpaid",
+        "Critical: Corran Fuel Partners shuts pipeline as a precaution",
+        "Critical: Wrenfield Regional Hospital diverts ambulances for a week",
+        "Outage: City of Port Calloway water billing and permits offline for a month",
+        "Critical: Ostrander Foods distribution centers stop shipping",
+        "Critical: Empty shelves at Pellam Markets as supply systems fail",
+        "Critical: Kestrel National Bank closes branches while it restores systems",
+        "Critical: ATMs down across three states after Halberd Bancorp attack",
+        "Critical: Rolling power outages after Ravenmoor Power grid control breach"
+      ]
     },
     "solution": {
       "eyebrow": "The work",
-      "heading": "The answer is hard work, done everywhere.",
-      "body": "New tools will not close the gap on their own. The work that keeps attackers out is plain and constant: erasing technical debt, patching every layer at the speed of attackers, hardening systems with common sense, and putting the security tools already paid for to full use. Most teams know this. Few can staff it.",
+      "heading": "The only answer is hard work.",
+      "body": "New security tools will not close the gap. Only the hard work of eliminating or walling off legacy systems, patching every layer at the speed of attackers, hardening systems with common sense, and putting the security tools already paid for to full use. The challenge is, most companies do not possess nearly the staff required, and cannot budget for it.",
       "work": [
-        "Erase technical debt",
+        "Eliminate / wall off legacy systems",
         "Patch every layer, at attacker speed",
-        "Harden every system",
+        "Common sense hardening",
         "Deploy the tools already owned"
       ],
       "stat": "4x",
-      "stat-label": "the staff most infrastructure teams would need to keep pace"
+      "stat-label": "the staff would be required to keep up",
+      "chart-title": "Average staffing vs. what's needed"
     },
     "help": {
       "eyebrow": "How Stabyl helps",
@@ -52,24 +76,25 @@
         "Every agent action recorded and open to the client",
         "Every client in an isolated environment"
       ],
+      "chart-title": "Agents fighting back",
       "legend-attack": "Attacking agents",
       "legend-defend": "Stabyl agents"
     },
     "services": {
       "eyebrow": "Services",
-      "heading": "One path to a stable state.",
-      "body": "Every Stabyl service sits on the same path. Most clients first come to know the estate, then fix it, then keep it stable. A client in the middle of an attack enters through incident recovery.",
+      "heading": "Introducing Counterswarm",
+      "body": "Counterswarm is not software. Its a service, combining our proprietary platform and the teams that run it. Counterswarm can be offered as a full managed service, protecting, managing, and operating your cloud and onprem infrastructure end to end. Many may not be ready for that, so we offer those services as individual projects, handling one aspect of the path to a secure estate.\n\nIf you are experiencing an emergency we can jump in to automate the recovery, secure the environment, and protect it after.",
       "collect": "Know the estate.",
       "correct": "Fix the estate.",
       "protect": "Keep it stable.",
-      "projects": "One-time projects",
-      "managed": "Managed services",
-      "emergency": "Emergency",
+      "full": "Full protection",
+      "pieces": "The pieces",
+      "emergency": "The emergency",
       "consulting": "Prefer expert people over a fixed outcome? Stabyl also offers architecture, engineering and fractional leadership."
     },
     "close": {
-      "heading": "The storm is still coming.",
-      "body": "Every weak point closed before it arrives is one less way in. Stabyl can help find them, fix them and keep them closed.",
+      "heading": "Let us help.",
+      "body": "The storm is still coming. We can help. Lets close every weak point, and keep them closed.",
       "button": "Talk with Stabyl"
     }
   }

@@ -1,0 +1,132 @@
+---
+// Headlines that pile up, one on top of another, escalating in severity.
+// Items come from the vault as "Tag: headline", mildest first.
+import { labelled } from '../../lib/content.js';
+const { s } = Astro.props;
+const items = labelled(s.items);
+const level = (tag) => ({ outage: 1, leak: 1, ransomware: 2, critical: 3 })[tag.toLowerCase()] ?? 1;
+---
+
+<section class="section headlines" aria-labelledby="headlines-title">
+  <div class="wrap">
+    <figure class="pile-figure" data-reveal>
+      <div class="pile-head">
+        <h2 id="headlines-title" class="fig-title">{s.title}</h2>
+        <button type="button" class="replay" data-replay hidden>Replay <span aria-hidden="true">↻</span></button>
+      </div>
+      <ol class="pile" data-pile>
+        {
+          items.map((h, i) => (
+            <li class:list={['card', 'lv' + level(h.label)]} data-i={i}>
+              <span class="card-tag">{h.label}</span>
+              <span class="card-text">{h.text}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <figcaption class="pile-note">{s.note}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .headlines { padding-top: clamp(40px, 6vw, 80px); }
+
+  .pile-figure {
+    margin: 0;
+    padding: clamp(18px, 2.4vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) + 6px);
+    background: radial-gradient(90% 80% at 50% 100%, rgba(201, 113, 74, 0.08), rgba(4, 6, 10, 0.5) 70%);
+    overflow: hidden;
+  }
+
+  .pile-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+
+  .replay {
+    padding: 4px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-2);
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .replay:hover { color: var(--text); border-color: var(--accent); }
+
+  .pile {
+    position: relative;
+    height: clamp(440px, 52vw, 600px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    position: absolute;
+    width: min(440px, 86%);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 18px 16px;
+    border: 1px solid rgba(160, 180, 205, 0.22);
+    border-left: 3px solid var(--steel);
+    border-radius: 8px;
+    background: #0b111b;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    transition: filter 0.6s var(--ease);
+  }
+
+  .card-tag {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--steel);
+  }
+
+  .card-text { font-size: 1rem; font-weight: 600; line-height: 1.35; color: var(--text); }
+
+  .lv2 { border-left-color: var(--risk); }
+  .lv2 .card-tag { color: var(--risk); }
+
+  .lv3 {
+    width: min(500px, 90%);
+    border-color: rgba(229, 72, 77, 0.5);
+    border-left-color: #e5484d;
+    background: #160c0f;
+  }
+  .lv3 .card-tag { color: #ff6b6f; }
+  .lv3 .card-text { font-size: 1.15rem; }
+
+  .card { rotate: var(--rot, 0deg); }
+
+  /* Older cards sink back as new ones land. */
+  .card.is-old { filter: brightness(0.55) saturate(0.6); }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .card { opacity: 0; transform: translateY(14px) scale(0.92); }
+    .card.is-in { animation: pop 0.45s var(--ease) forwards; }
+  }
+
+  @keyframes pop {
+    0% { opacity: 0; transform: translateY(14px) scale(0.92); }
+    70% { opacity: 1; transform: translateY(-2px) scale(1.02); }
+    100% { opacity: 1; transform: none; }
+  }
+
+  .pile-note { margin-top: 12px; color: var(--muted); font-size: 0.75rem; }
+
+  @media (max-width: 640px) {
+    .pile { height: 520px; }
+    .card-text { font-size: 0.92rem; }
+    .lv3 .card-text { font-size: 1rem; }
+  }
+</style>
+
+<script>
+  import { startHeadlines } from '../../scripts/headlines.js';
+  const root = document.querySelector<HTMLElement>('[data-pile]');
+  if (root) startHeadlines(root, document.querySelector<HTMLButtonElement>('[data-replay]'));
+</script>

@@ -15,7 +15,8 @@ const home = getPage('home').sections;
 const steps = labelled(s.graphic.steps);
 const next = p.next.map(productById);
 const allStages = ['collect', 'correct', 'protect'];
-const stageLabel = p.form === 'consulting' ? 'All stages' : p.stages.map((x) => stageNames[x]).join(' and ');
+const sn = p.stages.map((x) => stageNames[x]);
+const stageLabel = p.form === 'consulting' ? 'All stages' : sn.length > 2 ? `${sn.slice(0, -1).join(', ')} and ${sn.at(-1)}` : sn.join(' and ');
 ---
 
 <Base title={meta.title} description={meta.description}>
@@ -43,7 +44,7 @@ const stageLabel = p.form === 'consulting' ? 'All stages' : p.stages.map((x) => 
         <p class="problem-text" set:html={inline(s.intro.problem)} />
       </div>
       <div data-reveal="scale">
-        <EstateGraphic steps={steps} states={p.graphic} title={p.name} />
+        <EstateGraphic steps={steps} states={p.graphic} script={p.script} title={p.name} />
       </div>
     </div>
   </section>

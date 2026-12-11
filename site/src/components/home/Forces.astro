@@ -2,15 +2,18 @@
 import { inline, labelled, paras } from '../../lib/content.js';
 const { s } = Astro.props;
 const forces = labelled(s.forces);
-const peak = parseFloat(String(s.peak)) || 40;
+// "~29x" -> 29
+const peak = parseFloat(String(s.peak).replace(/[^\d.]/g, '')) || 29;
 
 // Chart frame (SVG units).
 const W = 640, H = 400, L = 56, R = 24, T = 28, B = 48;
 const years = [2025, 2026, 2027, 2028, 2029];
 const x0 = 2025, x1 = 2029.6;
 const sx = (y) => L + ((y - x0) / (x1 - x0)) * (W - L - R);
-const ticks = [1, Math.round(peak / 4), Math.round(peak / 2), Math.round((peak * 3) / 4), Math.round(peak)];
-const sy = (v) => H - B - (v / (peak * 1.08)) * (H - T - B);
+const step = peak > 20 ? 10 : 5;
+const top = Math.ceil(peak / step) * step;
+const ticks = [1, ...Array.from({ length: top / step }, (_, i) => (i + 1) * step)];
+const sy = (v) => H - B - (v / (top * 1.04)) * (H - T - B);
 ---
 
 <section id="problem" class="section problem" aria-labelledby="problem-title">
@@ -22,7 +25,7 @@ const sy = (v) => H - B - (v / (peak * 1.08)) * (H - T - B);
       <p class="lead d1" data-reveal set:html={inline(s.intro)} />
     </div>
 
-    <div class="forces" data-forces data-peak={peak}>
+    <div class="forces" data-forces data-peak={peak} data-top={top}>
       <ol class="force-list" aria-label="The four forces. Select each to add it to the curve.">
         {
           forces.map((f, i) => (
@@ -41,10 +44,10 @@ const sy = (v) => H - B - (v / (peak * 1.08)) * (H - T - B);
       </ol>
 
       <figure class="chart" data-reveal="scale">
+        <p class="fig-title" id="chart-title">{s['chart-title']}</p>
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="chart-title chart-desc" class="chart-svg">
-          <title id="chart-title">Disruptive attacks relative to today</title>
           <desc id="chart-desc">
-            An illustrative curve. With all four forces combined it climbs sharply from April 2027 to about {peak} times today's level at a peak in late 2028.
+            With all four forces combined the curve climbs sharply from April 2027 to about {peak} times today's level at a peak in late 2028.
           </desc>
           <defs>
             <linearGradient id="area-fill" x1="0" y1="0" x2="0" y2="1">

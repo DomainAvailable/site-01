@@ -1,356 +1,77 @@
 [
   {
+    "id": "counterswarm",
+    "name": "Counterswarm",
+    "subtitle": "Full Infrastructure Managed Service",
+    "slug": "full-infrastructure-managed-service",
+    "stages": ["collect", "correct", "protect"],
+    "form": "managed",
+    "script": "counterswarm",
+    "next": []
+  },
+  {
     "id": "fortify-discovery",
-    "name": "Fortify Discovery",
+    "name": "Counterswarm: Discovery",
     "subtitle": "CMDB and Vulnerability Assessment",
     "slug": "cmdb-and-vulnerability-assessment",
-    "stages": [
-      "collect"
-    ],
+    "stages": ["collect"],
     "form": "project",
     "graphic": [
-      [
-        "partial"
-      ],
-      [
-        "discovered"
-      ],
-      [
-        "discovered",
-        "mapped"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "vulns"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "vulns",
-        "plan"
-      ]
+      ["partial"],
+      ["discovered"],
+      ["discovered", "mapped"],
+      ["discovered", "mapped", "vulns"],
+      ["discovered", "mapped", "vulns", "plan"]
     ],
-    "next": [
-      "fortify",
-      "sentinel-lite"
-    ]
+    "next": ["fortify", "counterswarm"]
+  },
+  {
+    "id": "fortify",
+    "name": "Counterswarm: Fortify",
+    "subtitle": "Tech Debt and Vulnerability Catch-up",
+    "slug": "tech-debt-and-vulnerability-catch-up",
+    "stages": ["correct"],
+    "form": "project",
+    "script": "fortify",
+    "next": ["counterswarm"]
   },
   {
     "id": "keymaster-discovery",
     "name": "Keymaster Discovery",
     "subtitle": "Identity and Trust Assessment",
     "slug": "identity-and-trust-assessment",
-    "stages": [
-      "collect"
-    ],
+    "stages": ["collect"],
     "form": "project",
     "graphic": [
-      [
-        "discovered",
-        "mapped",
-        "focus-certs"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "focus-identity"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "focus-identity",
-        "accounts"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "focus-certs",
-        "crypto"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "vulns-identity",
-        "plan"
-      ]
+      ["discovered", "mapped", "focus-certs"],
+      ["discovered", "mapped", "focus-identity"],
+      ["discovered", "mapped", "focus-identity", "accounts"],
+      ["discovered", "mapped", "focus-certs", "crypto"],
+      ["discovered", "mapped", "vulns-identity", "plan"]
     ],
-    "next": [
-      "fortify",
-      "consulting"
-    ]
-  },
-  {
-    "id": "fortify",
-    "name": "Fortify",
-    "subtitle": "Tech Debt and Vulnerability Catch-up",
-    "slug": "tech-debt-and-vulnerability-catch-up",
-    "stages": [
-      "correct"
-    ],
-    "form": "project",
-    "graphic": [
-      [
-        "discovered",
-        "mapped",
-        "vulns",
-        "plan"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "vulns",
-        "fixed-1"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "vulns",
-        "fixed-1",
-        "fixed-2",
-        "hardened"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "vulns",
-        "fixed-1",
-        "fixed-2",
-        "hardened",
-        "covered"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "vulns",
-        "fixed-1",
-        "fixed-2",
-        "hardened",
-        "covered",
-        "contained"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "fixed-all",
-        "hardened",
-        "covered",
-        "contained",
-        "verified"
-      ]
-    ],
-    "next": [
-      "sentinel",
-      "counterswarm"
-    ]
+    "next": ["fortify", "consulting"]
   },
   {
     "id": "counterswarm-rescue",
     "name": "Counterswarm Rescue",
     "subtitle": "Incident Recovery and Rebuild",
     "slug": "incident-recovery-and-rebuild",
-    "stages": [
-      "collect",
-      "correct"
-    ],
+    "stages": ["collect", "correct"],
     "form": "emergency",
-    "graphic": [
-      [
-        "discovered",
-        "compromised"
-      ],
-      [
-        "discovered",
-        "compromised",
-        "rebuilt-identity"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "compromised",
-        "rebuilt-identity",
-        "rebuilt"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "rebuilt-identity",
-        "rebuilt",
-        "path-closed",
-        "covered"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "rebuilt-identity",
-        "rebuilt",
-        "path-closed",
-        "covered",
-        "fixed-all",
-        "contained"
-      ]
-    ],
-    "next": [
-      "fortify",
-      "sentinel",
-      "counterswarm"
-    ]
-  },
-  {
-    "id": "sentinel-lite",
-    "name": "Sentinel Lite",
-    "subtitle": "Ongoing CMDB and Vulnerability Management",
-    "slug": "ongoing-cmdb-and-vulnerability-management",
-    "stages": [
-      "collect"
-    ],
-    "form": "managed",
-    "graphic": [
-      [
-        "discovered",
-        "mapped"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "sweep",
-        "vulns"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "sweep",
-        "vulns",
-        "new-node"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "sweep",
-        "vulns",
-        "new-node",
-        "evidence"
-      ]
-    ],
-    "next": [
-      "sentinel"
-    ]
-  },
-  {
-    "id": "sentinel",
-    "name": "Sentinel",
-    "subtitle": "Managed Vulnerability Remediation",
-    "slug": "managed-vulnerability-remediation",
-    "stages": [
-      "correct"
-    ],
-    "form": "managed",
-    "graphic": [
-      [
-        "discovered",
-        "mapped",
-        "sweep",
-        "vulns"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "sweep",
-        "vulns",
-        "fixed-1"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "sweep",
-        "vulns",
-        "fixed-1",
-        "fixed-2"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "sweep",
-        "fixed-all",
-        "verified"
-      ]
-    ],
-    "next": [
-      "counterswarm"
-    ]
-  },
-  {
-    "id": "counterswarm",
-    "name": "Counterswarm",
-    "subtitle": "Full Infrastructure Managed Service",
-    "slug": "full-infrastructure-managed-service",
-    "stages": [
-      "protect"
-    ],
-    "form": "managed",
-    "graphic": [
-      [
-        "discovered",
-        "mapped",
-        "co-managed"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "managed",
-        "fixed-all",
-        "hardened"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "managed",
-        "fixed-all",
-        "hardened",
-        "covered",
-        "sweep"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "managed",
-        "fixed-all",
-        "hardened",
-        "covered",
-        "sweep",
-        "contained",
-        "steady"
-      ]
-    ],
-    "next": []
+    "script": "rescue",
+    "next": ["counterswarm", "fortify"]
   },
   {
     "id": "consulting",
     "name": "Consulting",
     "subtitle": "Architecture, Engineering and Fractional Leadership",
     "slug": "consulting",
-    "stages": [
-      "collect",
-      "correct",
-      "protect"
-    ],
+    "stages": ["collect", "correct", "protect"],
     "form": "consulting",
     "graphic": [
-      [
-        "discovered",
-        "mapped",
-        "focus-design"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "focus-build"
-      ],
-      [
-        "discovered",
-        "mapped",
-        "focus-all"
-      ]
+      ["discovered", "mapped", "focus-design"],
+      ["discovered", "mapped", "focus-build"],
+      ["discovered", "mapped", "focus-all"]
     ],
     "next": []
   }

@@ -11,9 +11,9 @@
     "graphic": {
       "steps": [
         "Plan: Fixes are grouped into waves that fit the client's change windows.",
+        "Cover: EDR and SIEM coverage reaches every system that needs it, and shows which systems are not patched.",
         "Patch: Agents patch operating systems and services, wave by wave, behind approval gates.",
         "Harden: Stale accounts are removed, weak passwords found, and two-factor authentication enforced.",
-        "Cover: EDR and SIEM coverage reaches every system that needs it.",
         "Contain: Systems that cannot be patched are sealed off behind controlled access.",
         "Verify: A fix counts only when the patch is installed and the vulnerability is no longer detected."
       ]
