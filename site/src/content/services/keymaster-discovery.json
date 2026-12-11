@@ -18,7 +18,7 @@
       ]
     },
     "overview": {
-      "body": "{{keymaster-discovery}} is a targeted engagement, separate from {{fortify-discovery}}. Stabyl examines the systems that hold trust together: certificate authorities, the websites and services the client names, Active Directory, service accounts and the identity provider.\n\nCertificate lifetimes drop to 100 days in March 2027 and to 47 days in 2029. Post-quantum deadlines follow. This assessment shows where the estate stands before those dates arrive."
+      "body": "{{keymaster-discovery}} is a targeted engagement, separate from {{fortify-discovery}}. Stabyl examines the systems that hold trust together: certificate authorities, the websites and services the client names, Active Directory, service accounts and the identity provider. The work runs on the [Stabyl platform](/framework/).\n\nCertificate lifetimes drop to 100 days in March 2027 and to 47 days in 2029. Post-quantum deadlines follow. This assessment shows where the estate stands before those dates arrive."
     },
     "details": {
       "timeline": "2 to 4 weeks.",

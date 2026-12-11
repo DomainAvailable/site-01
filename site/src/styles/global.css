@@ -59,6 +59,28 @@ img, svg, video, canvas { display: block; max-width: 100%; }
 img { height: auto; }
 
 a { color: inherit; }
+
+/* Links inside running text, from [text](/path/) in the vault. */
+p a:not([class]) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: rgba(2, 209, 253, 0.4);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s;
+}
+p a:not([class]):hover { text-decoration-color: var(--accent); }
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-top: 1.4rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.text-link .arrow { transition: transform 0.3s var(--ease); }
+.text-link:hover .arrow { transform: translateX(4px); }
 a:focus-visible, button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;

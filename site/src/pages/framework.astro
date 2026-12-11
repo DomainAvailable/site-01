@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Close from '../components/Close.astro';
+import Terminal from '../components/framework/Terminal.astro';
+import Architecture from '../components/framework/Architecture.astro';
+import Agents from '../components/framework/Agents.astro';
+import Guardrails from '../components/framework/Guardrails.astro';
+import { getPage, paras } from '../lib/content.js';
+
+const { meta, sections: s } = getPage('framework');
+const home = getPage('home').sections;
+const roles = (s.agents.badges ?? []).map((b) => b.split('|')[1]?.trim().replace(/ Engineer$/, '')).filter(Boolean);
+---
+
+<Base title={meta.title} description={meta.description}>
+  <section class="fw-hero" aria-labelledby="fw-title">
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow" data-reveal="fade">{s.hero.eyebrow}</p>
+      <h1 id="fw-title" data-reveal>{s.hero.heading}</h1>
+      <div class="lead d1" data-reveal>{paras(s.hero.body).map((p) => <p set:html={p} />)}</div>
+    </div>
+  </section>
+
+  <Terminal s={s.exists} />
+  <Architecture s={s.architecture} roles={roles} />
+  <Agents s={s.agents} />
+  <Guardrails s={s.guardrails} />
+
+  <Close heading={home.close.heading} body={home.close.body} button={home.close.button} />
+</Base>
+
+<style>
+  .fw-hero {
+    position: relative;
+    padding: calc(var(--section) + 60px) 0 calc(var(--section) * 0.4);
+    overflow: hidden;
+  }
+  .fw-hero h1 {
+    max-width: 16ch;
+    margin: 0 0 1.6rem;
+    font-size: clamp(2.6rem, 6vw, 4.8rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+</style>

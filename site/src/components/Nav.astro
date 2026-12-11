@@ -36,6 +36,7 @@ const path = Astro.url.pathname;
         More <span class="chev" aria-hidden="true"></span>
       </button>
       <ul class="nav-list nav-list-more" id="menu-more" data-menu-list>
+        <li><a href="/framework/" aria-current={path.startsWith('/framework') ? 'page' : undefined}><span class="nav-item-name">Stabyl Framework</span><span class="nav-item-sub">How the agents work</span></a></li>
         <li><a href="/about/" aria-current={path.startsWith('/about') ? 'page' : undefined}><span class="nav-item-name">About</span></a></li>
         <li><a href="/contact/" aria-current={path.startsWith('/contact') ? 'page' : undefined}><span class="nav-item-name">Contact</span></a></li>
       </ul>

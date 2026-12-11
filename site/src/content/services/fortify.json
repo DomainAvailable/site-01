@@ -19,7 +19,7 @@
       ]
     },
     "overview": {
-      "body": "{{fortify}} does the work most teams never find the hours for. Agents carry the hands-on changes. A senior engineer schedules and supervises every wave, and an architect owns the design decisions. Every change is tested, can be rolled back, and is recorded.\n\nThe price assumes an average of up to 15 critical and high findings per system, in line with industry averages. Larger volumes go through a change order."
+      "body": "{{fortify}} does the work most teams never find the hours for. Agents carry the hands-on changes. A senior engineer schedules and supervises every wave, and an architect owns the design decisions. Every change is tested, can be rolled back, and is recorded, under the guardrails of the [Stabyl platform](/framework/).\n\nThe price assumes an average of up to 15 critical and high findings per system, in line with industry averages. Larger volumes go through a change order."
     },
     "details": {
       "timeline": "60 to 120 days, in waves within the client's change windows.",

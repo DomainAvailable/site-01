@@ -18,7 +18,7 @@
       ]
     },
     "overview": {
-      "body": "{{fortify-discovery}} is where most clients start. Agents do the discovery and the mapping, and Stabyl's engineers review every result. The client ends with a CMDB it can trust and a plan it can act on.\n\nThe work makes no changes to the environment. When it ends, the client data is deleted and the environment is closed, unless the client moves on to a managed service."
+      "body": "{{fortify-discovery}} is where most clients start. Agents do the discovery and the mapping, and Stabyl's engineers review every result. The client ends with a CMDB it can trust and a plan it can act on. The work runs on the [Stabyl platform](/framework/).\n\nThe work makes no changes to the environment. When it ends, the client data is deleted and the environment is closed, unless the client moves on to a managed service."
     },
     "details": {
       "timeline": "3 to 6 weeks.",

@@ -1,0 +1,208 @@
+---
+// A generic agent terminal. Scene 1 types out the intro text; scene 2 runs the goal.
+// The steps of scene 2 live in src/scripts/terminal.js.
+import { paras } from '../../lib/content.js';
+const { s } = Astro.props;
+---
+
+<section class="section exists" aria-labelledby="exists-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal="fade">{s.eyebrow}</p>
+      <h2 id="exists-title" data-reveal>{s.heading}</h2>
+    </div>
+
+    <figure class="term-figure" data-reveal data-term data-goal={s.goal} aria-labelledby="term-label">
+      <div class="term">
+        <div class="term-bar" aria-hidden="true">
+          <span class="term-dots"><i></i><i></i><i></i></span>
+          <span class="term-title">agent · C:\ops\s1-rollout</span>
+        </div>
+        <div class="term-body" data-term-body aria-hidden="true"></div>
+        <div class="term-status" aria-hidden="true">
+          <span class="ts-left">◇ agent</span>
+          <span class="ts-goal" data-term-goal>no goal set</span>
+          <span class="ts-time" data-term-time></span>
+        </div>
+      </div>
+
+      <div class="term-controls">
+        <p class="visually-hidden" id="term-label">Simulated agent terminal session</p>
+        <div class="term-scenes" role="group" aria-label="Scenes">
+          <button type="button" class="scene-btn" data-scene="0" aria-pressed="true"><span class="scene-n">1</span> The setup</button>
+          <button type="button" class="scene-btn" data-scene="1" aria-pressed="false"><span class="scene-n">2</span> The goal</button>
+        </div>
+        <button type="button" class="term-replay" data-term-replay>Replay <span aria-hidden="true">↻</span></button>
+      </div>
+      <figcaption class="term-note">{s.note}</figcaption>
+
+      <div class="visually-hidden" data-intro>
+        {paras(s.intro).map((p) => <p set:html={p} />)}
+        <p>
+          In the simulated session, the agent reads the server list, checks which servers can be reached, finds where the agent is missing or stopped,
+          installs it with remote PowerShell or PsExec, restarts two servers with a pending reboot, and verifies the agent is running on all 100 servers.
+        </p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/terminal.js';
+</script>
+
+<style>
+  .exists .section-head { margin-bottom: clamp(32px, 5vw, 56px); }
+
+  .term-figure { margin: 0; max-width: 980px; }
+
+  .term {
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: #05080d;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(2, 209, 253, 0.04);
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: clamp(12px, 0.35vw + 11px, 14.5px);
+    line-height: 1.6;
+  }
+
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    background: #0a0f17;
+    color: var(--muted);
+    font-size: 0.85em;
+  }
+
+  .term-dots { display: flex; gap: 7px; }
+  .term-dots i { width: 11px; height: 11px; border-radius: 50%; background: #1c2532; }
+  .term-title { flex: 1; text-align: center; margin-right: 47px; }
+
+  .term-body {
+    height: clamp(360px, 52vh, 520px);
+    padding: 18px 20px;
+    overflow-y: auto;
+    color: var(--text-2);
+    scrollbar-width: thin;
+    scrollbar-color: #1c2532 transparent;
+  }
+
+  .term-body :global(.t-fade) { animation: t-in 0.25s var(--ease) both; }
+  .term-body:global(.is-wiping) { animation: t-wipe 0.45s var(--ease) both; }
+
+  @keyframes t-in { from { opacity: 0; transform: translateY(4px); } }
+  @keyframes t-wipe { to { opacity: 0; transform: translateY(-14px); filter: blur(2px); } }
+
+  .term-body :global(.t-welcome) {
+    margin: 0 0 18px;
+    padding: 14px 18px;
+    border: 1px solid rgba(2, 209, 253, 0.45);
+    border-radius: 10px;
+    max-width: 560px;
+  }
+  .term-body :global(.t-welcome b) { color: var(--accent); font-weight: 600; }
+  .term-body :global(.t-welcome .t-dim) { display: block; }
+
+  .term-body :global(.t-text) { margin: 0 0 14px; color: var(--text); white-space: pre-wrap; max-width: 76ch; }
+  .term-body :global(.t-tree) { margin: 0 0 14px; color: var(--steel); white-space: pre; }
+  .term-body :global(.t-tree .t-acc) { color: var(--accent); }
+
+  .term-body :global(.t-prompt) {
+    margin: 4px 0 14px;
+    padding: 8px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    color: var(--text);
+    white-space: pre-wrap;
+  }
+  .term-body :global(.t-caret) { color: var(--accent); margin-right: 8px; }
+  .term-body :global(.t-cmd) { color: var(--accent); }
+
+  .term-body :global(.t-line) { margin: 0 0 2px; white-space: pre-wrap; }
+  .term-body :global(.t-block) { margin-bottom: 12px; }
+  .term-body :global(.t-dot) { color: var(--accent); margin-right: 8px; }
+  .term-body :global(.t-dot.t-msgdot) { color: var(--text); }
+  .term-body :global(.t-msg) { color: var(--text); }
+  .term-body :global(.t-name) { color: var(--text); font-weight: 600; }
+  .term-body :global(.t-args) { color: var(--steel); }
+  .term-body :global(.t-out) { padding-left: 18px; color: var(--muted); }
+  .term-body :global(.t-out b) { color: var(--text-2); font-weight: 500; }
+  .term-body :global(.t-warn) { color: var(--risk); }
+  .term-body :global(.t-spin) { color: var(--muted); padding-left: 18px; }
+  .term-body :global(.t-done) { color: #5fd6a0; font-weight: 600; }
+  .term-body :global(.t-dim) { color: var(--muted); }
+
+  .term-body :global(.t-cursor) {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.15em;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    background: var(--text);
+    animation: t-blink 1.06s steps(1) infinite;
+  }
+  @keyframes t-blink { 50% { opacity: 0; } }
+
+  .term-status {
+    display: flex;
+    gap: 18px;
+    padding: 7px 16px;
+    border-top: 1px solid var(--line);
+    background: #070b11;
+    color: var(--muted);
+    font-size: 0.82em;
+  }
+  .ts-goal { flex: 1; }
+  .term-status:global(.is-active) .ts-goal { color: var(--accent); }
+  .term-status:global(.is-done) .ts-goal { color: #5fd6a0; }
+
+  .term-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .term-scenes { display: flex; gap: 8px; }
+
+  .scene-btn, .term-replay {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-2);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .scene-btn:hover, .term-replay:hover { color: var(--text); border-color: var(--accent); }
+  .scene-btn[aria-pressed='true'] { color: var(--text); border-color: var(--accent); background: var(--accent-soft); }
+  .scene-n {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 0.75rem;
+  }
+  .scene-btn[aria-pressed='true'] .scene-n { background: var(--accent); color: #04060a; }
+
+  .term-note { margin-top: 12px; color: var(--muted); font-size: 0.8rem; }
+
+  @media (max-width: 560px) {
+    .term-title { margin-right: 0; text-align: right; }
+    .term-body { padding: 14px; }
+    .term-body :global(.t-tree) { white-space: pre-wrap; }
+  }
+</style>

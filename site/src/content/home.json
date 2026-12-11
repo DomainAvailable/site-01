@@ -83,13 +83,14 @@
     "services": {
       "eyebrow": "Services",
       "heading": "Introducing Counterswarm",
-      "body": "Counterswarm is not software. Its a service, combining our proprietary platform and the teams that run it. Counterswarm can be offered as a full managed service, protecting, managing, and operating your cloud and onprem infrastructure end to end. Many may not be ready for that, so we offer those services as individual projects, handling one aspect of the path to a secure estate.\n\nIf you are experiencing an emergency we can jump in to automate the recovery, secure the environment, and protect it after.",
+      "body": "Counterswarm is not software. Its a service, combining our [proprietary platform](/framework/) and the teams that run it. Counterswarm can be offered as a full managed service, protecting, managing, and operating your cloud and onprem infrastructure end to end. Many may not be ready for that, so we offer those services as individual projects, handling one aspect of the path to a secure estate.\n\nIf you are experiencing an emergency we can jump in to automate the recovery, secure the environment, and protect it after.",
       "collect": "Know the estate.",
       "correct": "Fix the estate.",
       "protect": "Keep it stable.",
       "full": "Full protection",
       "pieces": "The pieces",
       "emergency": "The emergency",
+      "framework-link": "See how the Stabyl Framework works",
       "consulting": "Prefer expert people over a fixed outcome? Stabyl also offers architecture, engineering and fractional leadership."
     },
     "close": {

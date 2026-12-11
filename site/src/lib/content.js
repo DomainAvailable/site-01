@@ -25,10 +25,15 @@ export function names(text = '') {
 const escapeHtml = (s) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** Escapes text, applies product names and **bold**. Safe HTML string for set:html. */
+/** Escapes text, applies product names, **bold** and [links](/path/) to pages on this site. Safe HTML string for set:html. */
 export function inline(text = '') {
-  return escapeHtml(names(text)).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  return escapeHtml(names(text))
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\((\/[\w\-/#]*)\)/g, '<a href="$2">$1</a>');
 }
+
+/** Removes [link](/path/) markup, for plain-text uses. */
+export const plain = (text = '') => names(text).replace(/\[([^\]]+)\]\((\/[\w\-/#]*)\)/g, '$1');
 
 /** Splits a paragraph field into paragraphs of safe HTML. */
 export function paras(text = '') {
