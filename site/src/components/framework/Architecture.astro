@@ -5,6 +5,8 @@ import { paras, labelled } from '../../lib/content.js';
 const { s, roles = [] } = Astro.props;
 const g = (k) => labelled(s[k] ?? []);
 const [team, harness] = g('agents');
+const [tunnel, estate] = g('estate');
+const estateParts = ['Servers', 'Storage', 'Network', 'Identity', 'Cloud'];
 ---
 
 <section class="section arch-sec" aria-labelledby="arch-title">
@@ -79,13 +81,41 @@ const [team, harness] = g('agents');
         </div>
       </div>
 
-      <div class="flow flow-out" aria-hidden="true"><span></span></div>
-
-      <div class="arch-row arch-estate">
-        <div class="nodes">
-          {g('estate').map((c, i) => <button type="button" class:list={['node', i === 0 ? 'node-tunnel' : 'node-estate']} data-node data-text={c.text}>{c.label}</button>)}
-        </div>
+      <div class="tunnel-wrap">
+        <button type="button" class="tunnel" data-node data-text={tunnel.text}>
+          <svg viewBox="0 0 200 250" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="tunnel-wall" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stop-color="#02d1fd" stop-opacity="0.42" />
+                <stop offset="0.22" stop-color="#02d1fd" stop-opacity="0.08" />
+                <stop offset="0.78" stop-color="#02d1fd" stop-opacity="0.08" />
+                <stop offset="1" stop-color="#02d1fd" stop-opacity="0.42" />
+              </linearGradient>
+            </defs>
+            <path d="M42 22 V228 A58 11 0 0 0 158 228 V22 A58 11 0 0 1 42 22 Z" fill="url(#tunnel-wall)" />
+            <path class="t-edge" d="M42 22 V228 M158 22 V228" />
+            <path class="t-lane lane-down" d="M78 36 V214" />
+            <path class="t-lane lane-up" d="M122 214 V36" />
+            <path class="t-arrow" d="M71 205 L78 215 L85 205 M115 45 L122 35 L129 45" />
+            {[20, 230].map((y) => (
+              <g>
+                <ellipse class="t-collar" cx="100" cy={y} rx="76" ry="15" />
+                <ellipse class="t-mouth" cx="100" cy={y} rx="58" ry="11" />
+                <ellipse class="t-depth" cx="100" cy={y + 1.5} rx="42" ry="7.5" />
+                <ellipse class="t-depth" cx="100" cy={y + 2.5} rx="25" ry="4" />
+              </g>
+            ))}
+          </svg>
+          <span class="tunnel-label team-name">{tunnel.label}</span>
+        </button>
       </div>
+
+      <button type="button" class="node node-estate" data-node data-text={estate.text}>
+        <span class="team-name">{estate.label}</span>
+        <span class="team-roles" aria-hidden="true">
+          {estateParts.map((p) => <span class="role-chip estate-chip">{p}</span>)}
+        </span>
+      </button>
     </div>
 
     <dialog class="arch-dialog" data-arch-dialog aria-labelledby="arch-dialog-title">
@@ -256,9 +286,57 @@ const [team, harness] = g('agents');
 
   .node-safe { border-color: rgba(2, 209, 253, 0.45); }
 
-  .flow-out { height: 34px; }
-  .node-tunnel { border-style: dashed; }
-  .node-estate { padding: 14px 26px; }
+  /* The secure tunnel: a tube from the cell's lower edge into the client estate. */
+  .tunnel-wrap { position: relative; z-index: 1; display: flex; justify-content: center; margin: -20px 0 -20px; pointer-events: none; }
+  .tunnel {
+    position: relative;
+    width: 200px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .tunnel svg { width: 100%; height: auto; overflow: visible; }
+  .t-edge { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: 0.75; }
+  .t-lane { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 9 13; }
+  .t-arrow { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .t-collar { fill: #0b1a29; stroke: rgba(2, 209, 253, 0.6); stroke-width: 1.5; }
+  .t-mouth { fill: #03080e; stroke: var(--accent); stroke-width: 1.5; }
+  .t-depth { fill: none; stroke: var(--accent); stroke-width: 1; opacity: 0.35; }
+  .tunnel-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: 0;
+    padding: 5px 14px;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(2, 209, 253, 0.55);
+    border-radius: 999px;
+    background: #071019;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .tunnel:hover .tunnel-label, .tunnel[aria-expanded='true'] .tunnel-label { border-color: var(--accent); background: #0a2230; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .t-lane { animation: lane 1.1s linear infinite; }
+  }
+  @keyframes lane { to { stroke-dashoffset: -22; } }
+
+  .node-estate {
+    display: block;
+    width: 100%;
+    padding: 34px 20px 22px;
+    border-color: var(--line-strong);
+    border-radius: 20px;
+    text-align: center;
+  }
+  .estate-chip { border-color: var(--line-strong); }
 
   .arch-dialog {
     width: min(460px, calc(100vw - 32px));
