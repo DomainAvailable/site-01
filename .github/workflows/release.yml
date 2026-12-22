@@ -66,6 +66,9 @@ jobs:
               --output none
           done
 
+      - name: Bind www
+        run: bash scripts/bind-www.sh "rg-web-${SITE}-prod" "swa-${SITE}-prod" "www.$DOMAIN"
+
       - uses: ./.github/actions/build-site
         if: hashFiles('site/package.json') != ''
 

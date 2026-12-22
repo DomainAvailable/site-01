@@ -17,11 +17,8 @@ param sku string
 @description('Allow preview environments (pull requests, staging branch). Off for production.')
 param previewEnvironments bool
 
-@description('Bind custom domains. Also adds the www record. Keep off until the registrar uses the Azure name servers.')
+@description('Add the www record. Keep off until the registrar uses the Azure name servers. scripts/bind-www.sh binds the name.')
 param enableCustomDomain bool = false
-
-@description('Subdomains to bind when enableCustomDomain is true, for example www. Validated by CNAME.')
-param customDomains array = []
 
 @description('Point the bare domain at the site, so it can redirect to www. The release workflow binds it.')
 param enableApexDomain bool = false
@@ -72,19 +69,6 @@ module dns 'dns.bicep' = if (enableDnsZone && stage == 'prod') {
     dmarc: dmarc
   }
 }
-
-// Validated through the www CNAME, so the registrar must already use the zone's name servers.
-@batchSize(1)
-resource domains 'Microsoft.Web/staticSites/customDomains@2024-04-01' = [
-  for domain in (enableCustomDomain ? customDomains : []): {
-    parent: swa
-    name: domain
-    properties: {
-      validationMethod: 'cname-delegation'
-    }
-    dependsOn: [dns]
-  }
-]
 
 output name string = swa.name
 output defaultHostname string = swa.properties.defaultHostname

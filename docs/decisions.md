@@ -6,7 +6,7 @@ Newest first. Add a row for each lasting choice, with its reason. When a choice 
 |---|---|---|---|
 | 2026-12-21 | Documentation lives in this repository: `CLAUDE.md` plus `docs/` | Future sessions load it with the code, and it changes in the same pull request | Matt, Claude Code |
 | 2026-12-21 | `stabyl.ai` redirects to `www.stabyl.ai` through Azure's default domain setting | One address for search and links. Built in, keeps the path, no extra service. Cost: one manual portal step | Matt |
-| 2026-12-21 | A script in the release workflow binds the bare domain, not Bicep | A Bicep binding waits for a DNS record that needs a token Bicep cannot read | Claude Code |
+| 2026-12-21 | Scripts in the release workflow bind `www` and the bare domain, not Bicep | The first `www` release hung: Bicep needs a subscription-level read that the release identity does not have. The bare domain also needs a token Bicep cannot read. Scripts avoid wider access | Claude Code |
 | 2026-12-21 | DNSSEC stays off for now | The domain moved to Azure DNS the same day. A mistake would take mail and web down | Open, Matt to decide |
 | 2026-12-21 | The site address is `www`; staging keeps its Azure name | Simple, and staging stays clearly separate | Matt |
 | 2026-12-21 | Azure DNS hosts the zone, with the Fastmail records released before the website records | Mail must work first | Matt |

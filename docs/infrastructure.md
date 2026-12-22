@@ -16,6 +16,7 @@ Region `eastus2`. Tenant, subscription and client IDs are GitHub repository vari
 |---|---|---|
 | `infra/site/` | Static Web Apps, DNS, domains | The release workflow |
 | `infra/bootstrap/` | Resource groups, identities, roles | Matt, by hand |
+| `scripts/bind-www.sh` | Binds `www` | The release workflow |
 | `scripts/apex-token.sh` | Binds the bare domain and reads its token | The release workflow |
 
 ## Why the release gate holds
@@ -56,11 +57,13 @@ Never delete the zone. A new zone can get different name servers, and mail and w
 
 ## Domains
 
-The site address is `www.stabyl.ai`. Bicep binds it by CNAME.
+The site address is `www.stabyl.ai`. Bicep adds its CNAME record, then `scripts/bind-www.sh` binds the name.
+
+Both names are bound by scripts because a Bicep binding never finishes here. Azure reports its progress at subscription level, and the release identity can read only its two resource groups. The scripts read the result from the app itself, so the identity needs no wider access.
 
 `stabyl.ai` only redirects to `www`. It needs three things:
 
-1. **Binding.** `scripts/apex-token.sh` creates it on the first release and reads the ownership token. Bicep cannot do this, because its binding waits for a DNS record that needs the token.
+1. **Binding.** `scripts/apex-token.sh` creates it on the first release and reads the ownership token.
 2. **DNS.** Bicep adds the alias record and the token.
 3. **Redirect.** Azure redirects every other name to the app's default domain. Azure documents this only as a portal setting: `swa-stabyl-prod`, Custom domains, select `www.stabyl.ai`, Set default. It is a one-time step for Matt. After it, the Azure name of the production app is expected to redirect too.
 
