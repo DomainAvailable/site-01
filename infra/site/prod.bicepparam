@@ -6,8 +6,8 @@ param location = 'eastus2'
 param sku = 'Standard'
 param previewEnvironments = false
 
-// Switch on after Namecheap points stabyl.ai at the Azure name servers. The site uses www only.
-param enableCustomDomain = false
+// On since Namecheap points stabyl.ai at the Azure name servers (2026-12-21). The site uses www only.
+param enableCustomDomain = true
 param customDomains = [
   'www.stabyl.ai'
 ]
