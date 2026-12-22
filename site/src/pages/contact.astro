@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPage, paras } from '../lib/content.js';
+
+const { meta, sections: s } = getPage('contact');
+const c = s.contact;
+const i = s.incident;
+const email = String(c.email).trim();
+---
+
+<Base title={meta.title} description={meta.description}>
+  <section class="contact" aria-labelledby="contact-title">
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="contact-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow" data-reveal="fade">{c.eyebrow}</p>
+      <h1 id="contact-title" data-reveal class="d1">{c.heading}</h1>
+      <div class="lead d2" data-reveal>{paras(c.body).map((t) => <p set:html={t} />)}</div>
+      <a class="button email d3" data-reveal href={`mailto:${email}`}>{email} <span class="arrow" aria-hidden="true">→</span></a>
+
+      <aside class="incident d4" data-reveal aria-labelledby="incident-title">
+        <h2 id="incident-title">{i.heading}</h2>
+        {paras(i.body).map((t) => <p set:html={t} />)}
+        <a href={`mailto:${email}?subject=Incident`}>Email about an incident <span aria-hidden="true">→</span></a>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact {
+    position: relative;
+    min-height: 90svh;
+    padding: calc(var(--section) + 60px) 0 var(--section);
+    overflow: hidden;
+  }
+
+  .contact-glow {
+    position: absolute;
+    right: -20%;
+    top: -10%;
+    width: 80%;
+    height: 80%;
+    background: radial-gradient(50% 50% at 50% 50%, rgba(2, 209, 253, 0.1), transparent 70%);
+    pointer-events: none;
+  }
+
+  .contact .wrap { position: relative; }
+  .contact h1 { max-width: 14ch; margin-bottom: 1.6rem; }
+  .contact .lead { margin-bottom: 2.6rem; }
+  .email { font-size: 1.05rem; }
+
+  .incident {
+    max-width: 40rem;
+    margin-top: clamp(64px, 10vw, 120px);
+    padding: 28px 30px;
+    border: 1px dashed rgba(201, 113, 74, 0.5);
+    border-radius: var(--radius);
+    background: rgba(201, 113, 74, 0.05);
+  }
+
+  .incident h2 { margin-bottom: 0.8rem; font-size: 1.4rem; }
+  .incident p { color: var(--text-2); }
+  .incident a { color: var(--text); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--risk); }
+  .incident a:hover { color: #fff; }
+</style>

@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "title": "{{counterswarm}}: Full Infrastructure Managed Service | Stabyl",
+    "description": "Stabyl runs the infrastructure, securely, with a hundred-engineer team behind it. Servers, identity, backup, patching, monitoring, cloud and network."
+  },
+  "sections": {
+    "intro": {
+      "promise": "Stabyl runs the infrastructure, securely, with a hundred-engineer team behind it.",
+      "problem": "A lean team carries the whole estate, with key-person risk and a backlog that never shrinks. Hiring cannot keep pace with what the estate now needs."
+    },
+    "graphic": {
+      "steps": [
+        "Collect: Every system is found and mapped, on premises and in the cloud. Much of the estate is behind on its patches, and legacy systems still reach identity.",
+        "Correct: Agents fan out across the estate and bring every system current. Legacy systems are walled off from the rest.",
+        "Protect: Agents stay on watch. When a new flaw appears, part of the swarm moves to it and closes it."
+      ]
+    },
+    "overview": {
+      "body": "Infrastructure and security are separate topics in many environments. In this new world, they cannot be. {{counterswarm}} seeks to cover all the services needed to ensure a stable environment, which includes both operating the systems, and protecting them, under one continuous service.\n\nThe [Stabyl platform](/framework/) deploys AI agents, with specialties in every infrastructure silo. These agents are guided by senior engineers and architects. Their activities recorded, gated, and under guardrails. Our AI agents can perform the work of large infrastructure and security teams, at a fraction of the cost."
+    },
+    "details": {
+      "timeline": "60 to 90 days to onboard. 3-year term.",
+      "delivers": [
+        "Patching and continuous vulnerability scanning of all services",
+        "SIEM and XDR monitoring",
+        "Backup operations and monitoring",
+        "Monitoring and observability",
+        "Cloud, servers, storage, network, data",
+        "Data and analytics platforms",
+        "Messaging and collaboration"
+      ],
+      "needs": [
+        "Administrative access for the agreed scope",
+        "Change management at the speed of todays vulnerabilities",
+        "Support from your team to connect, identify, and understand the environment"
+      ],
+      "excludes": "Help desk, application support, and other IT functions. Stabyl covers the run and protection of the infrastructure. Provisioning, changes, and facilitating decommission is still handled by your team. Architecture, redundancy, and resiliency are a share focus."
+    }
+  }
+}

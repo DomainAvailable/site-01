@@ -1,5 +1,9 @@
 name: Build site
 description: Install, check and build the site in site/ into site/dist.
+inputs:
+  noindex:
+    description: "'true' adds a robots noindex tag to every page (previews and staging)."
+    default: 'false'
 runs:
   using: composite
   steps:
@@ -15,6 +19,8 @@ runs:
     - name: Build
       shell: bash
       working-directory: site
+      env:
+        PUBLIC_NOINDEX: ${{ inputs.noindex }}
       run: npm run build
     - name: Checks (links, HTML, accessibility, page weight)
       shell: bash

@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "title": "Consulting: Architecture, Engineering and Fractional Leadership | Stabyl",
+    "description": "Expert people for infrastructure, cloud and security work. Architecture, engineering, and fractional CIO and CTO leadership."
+  },
+  "sections": {
+    "intro": {
+      "promise": "Expert people, working with the same tools as the agents.",
+      "problem": "Some work calls for a person rather than a fixed outcome: a design decision, a hard migration, or leadership while a role is open."
+    },
+    "graphic": {
+      "steps": [
+        "Design: Architects shape the estate's design, from identity to cloud.",
+        "Build: Engineers take on the hard changes, alongside the client's team.",
+        "Lead: A fractional CIO or CTO sets direction across the whole estate."
+      ]
+    },
+    "overview": {
+      "body": "Stabyl offers architecture, engineering, and fractional CIO and CTO leadership in infrastructure, cloud and security. Each consultant works with AI tools and the Stabyl Platform, and often draws on a blended team of skills, so the work takes fewer hours."
+    },
+    "details": {
+      "timeline": "Fractions of a person (a quarter, half or full time), prepaid hour blocks, or retainers of 3 months or more.",
+      "delivers": [
+        "Infrastructure, cloud and security architecture",
+        "Senior engineering",
+        "Project management",
+        "Fractional CIO or CTO leadership"
+      ],
+      "needs": [
+        "A defined goal or role",
+        "A named contact"
+      ],
+      "excludes": "Fixed outcomes. Those are the Stabyl services."
+    }
+  }
+}

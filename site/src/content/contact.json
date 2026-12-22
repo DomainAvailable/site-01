@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "title": "Contact | Stabyl",
+    "description": "Talk with Stabyl about securing your infrastructure, or get help during an active incident."
+  },
+  "sections": {
+    "contact": {
+      "eyebrow": "Contact",
+      "heading": "Talk with Stabyl.",
+      "body": "Start with a conversation about your estate, what keeps your team up at night, and where Stabyl could help first.",
+      "email": "hello@stabyl.ai"
+    },
+    "incident": {
+      "heading": "In the middle of an incident?",
+      "body": "Email with \"Incident\" in the subject line. Stabyl works alongside your incident response firm to rebuild the environment, clean and stronger than before."
+    }
+  }
+}

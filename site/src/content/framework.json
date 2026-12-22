@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "Stabyl Framework | Stabyl",
+    "description": "How the Stabyl Framework brings AI agents together with the guardrails, tools, memory and engineering knowledge needed to run infrastructure safely."
+  },
+  "sections": {
+    "hero": {
+      "eyebrow": "Stabyl Framework",
+      "heading": "An agent is only the start.",
+      "body": "The Stabyl Framework brings AI agents together with the guardrails, tools, memory and engineering knowledge they need to run infrastructure safely. This page shows what an agent can do on its own, and what Stabyl adds around it."
+    },
+    "exists": {
+      "eyebrow": "The starting point",
+      "heading": "Agents for infrastructure already exist.",
+      "intro": "Using agents to perform administrative tasks is not new. With tools like Claude Code or OpenAI Codex, you could do this today.\n\nTake the following task: deploy the SentinelOne agent to 100 Windows servers. First, make sure tools like the Sysinternals Suite are available. Then create a text file with the names of the servers. Put a copy of the SentinelOne installers in the project folder. Last, create a PowerShell variable to store admin credentials.\n\nOnce done, give the tool a goal: \"Make sure the SentinelOne agent is installed and running on all servers contained within the servers.txt file.\" The goal causes the agent to loop until it has figured out how to get it done.",
+      "goal": "Make sure the SentinelOne agent is installed and running on all servers contained within the servers.txt file.",
+      "note": "Simulated session. Server names and results are illustrative."
+    },
+    "architecture": {
+      "eyebrow": "Stabyl architecture",
+      "heading": "An agent alone is not enough.",
+      "body": "An agent with a goal and a credential can do a great deal, including a great deal of damage. Running a client's estate takes more: guardrails, controlled access to tools, logging, safety checks, memory, a way for agents to work together, and above all the knowledge an experienced engineer brings to every change.\n\nThe Stabyl Framework supplies all of it. Each client runs in its own isolated cell, with no shared console, credentials or services. Select any component to learn what it does.",
+      "people": [
+        "Stabyl engineers: Senior engineers and architects direct the agents, approve changes, and review the work. Every client has a named engineer and a backup.",
+        "Client reports: Clients see the results as reports built from the CMDB and the action log, so every claim traces back to evidence."
+      ],
+      "control": [
+        "Orchestrator: Plans the work, queues tasks, and assigns them to the right agent. It lets agents hand work to one another and keeps long jobs running through failures and restarts.",
+        "Goal loop: Every objective has success criteria, a retry budget, and rules for when to stop and ask a person. Agents keep working until the criteria are met or the rules say to escalate.",
+        "Verifier: Checks finished work against the evidence, not against the agent's own report. A patch counts as done only when the vulnerability is no longer detected."
+      ],
+      "agents": [
+        "Agent team: AI agents modeled on the roles of an infrastructure team. Each has its own scope, knowledge, tools and memory, and works its own queue.",
+        "Agent harness: Wraps every agent with the rules it operates by. It treats all input as untrusted, so instructions hidden in a file or a web page cannot redirect the agent."
+      ],
+      "safety": [
+        "Policy check: Every tool call is checked against the assigned task before it runs. A data collection task cannot delete a virtual machine, whatever the agent asks for.",
+        "Approval gates: Changes go through approval and change windows. Collect work is read-only by default."
+      ],
+      "tools": [
+        "Tool servers: The connectors agents use to reach Windows, Linux, virtualization, storage, network and cloud systems. Each one is built on standard, proven libraries.",
+        "Access broker: Controls how and when agents connect to client systems. It enforces login limits, so agents can never lock out an account.",
+        "Credential vault: Holds every credential. Tools fetch credentials directly, so an agent never sees a password and a password never lands in a log."
+      ],
+      "knowledge": [
+        "Knowledge library: How Stabyl's engineers do the work: role definitions, process documents and how-to guides. Agents search it before they act.",
+        "Swarm Memory: What the agents learn about each estate: systems, owners, documentation and past fixes. It is loaded at the start of every task and checked on a schedule.",
+        "CMDB: The resolved inventory of the estate. Every system, its relationships, and its findings, built from raw observations that are never thrown away."
+      ],
+      "records": [
+        "Action log: An append-only record of every tool call and result, written outside the agent's control and before the action runs.",
+        "Chat transcripts: The full conversation of every agent, kept for review.",
+        "Automated audits: Transcripts are checked against the right process, so a skipped step or a weakened guardrail is caught."
+      ],
+      "estate": [
+        "Secure tunnel: The one encrypted connection between the cell and the client's network.",
+        "Client estate: The servers, storage, network, identity and cloud systems the agents look after, on premises and in the cloud."
+      ]
+    },
+    "agents": {
+      "eyebrow": "Meet the agents",
+      "heading": "An engineering team, built from agents.",
+      "body": "The framework gives Stabyl AI agents with the knowledge of the roles a company would normally staff. Each agent specializes in its own area. Each one works issues from a queue, just like an engineer, and keeps a chat you can talk to it through. It has access to the knowledge a human engineer would, keeps its own memory, and talks to the other agents. It also takes time to think about how to make things better, and about the problems that might come up next.",
+      "badges": [
+        "Derek | Windows Engineer | Active Directory, Group Policy, certificate services, Windows Server patching",
+        "Tyler | Linux Engineer | Distributions, package management, configuration management, hardening",
+        "Hector | Storage Engineer | SAN and NAS arrays, backup and replication, capacity",
+        "Sofia | Cloud Engineer | AWS, Azure and Google Cloud accounts, landing zones, cloud security posture",
+        "Jamal | Network Engineer | Switching, routing, firewalls, VPN, segmentation",
+        "Priya | Observability Engineer | Monitoring, logging, alerting, health checks after change",
+        "Victor | Security Engineer | Vulnerability management, identity security, hardening baselines",
+        "Wes | Virtualization Engineer | VMware, Hyper-V and other hypervisors, clusters and templates"
+      ],
+      "badge-tag": "AI agent",
+      "flip": "Select a badge to see its specialties.",
+      "scale-heading": "One key difference.",
+      "scale-body": "Stabyl can start a hundred of them at once, so many tasks run in parallel.",
+      "scale-button": "Start 100 agents"
+    },
+    "guardrails": {
+      "eyebrow": "Guardrails",
+      "heading": "Protection at every step.",
+      "body": "Every action an agent takes passes through the same layers of protection, in the same order, every time.",
+      "items": [
+        "Harness: The agent harness holds the rules the agent operates by, in every action. It protects against prompt injection by treating all input as adversarial.",
+        "Tool access control: The tools an agent uses to reach systems, such as connecting to a Windows server or controlling a VMware console, include an authorization layer. It confirms the agent is allowed that access at that time.",
+        "Credential management: A credential manager handles all access, directly through the tools. An agent never sees a credential, and a credential is never stored by accident in a log.",
+        "Everything scripted: Agents carry out every action by writing and running scripts. That lets Stabyl build in testing, error handling, safety checks, backups and automated rollback.",
+        "Actions logged: Everything an agent does is logged, both at the tool layer and at the chat layer.",
+        "Automated audits: Agent chats are audited automatically to confirm the right process was followed and the guardrails are working."
+      ]
+    }
+  }
+}

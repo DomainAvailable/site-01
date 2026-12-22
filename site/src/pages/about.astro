@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Close from '../components/Close.astro';
+import founder from '../assets/brand/founder.jpg';
+import { getPage, paras, inline } from '../lib/content.js';
+
+const { meta, sections: s } = getPage('about');
+const home = getPage('home').sections;
+const f = s.founder;
+---
+
+<Base title={meta.title} description={meta.description}>
+  <section class="about" aria-labelledby="about-title">
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="wrap about-grid">
+      <div class="photo" data-reveal="scale">
+        <Image src={founder} alt={`${f.name}, ${f.role}`} widths={[360, 560, 840]} sizes="(max-width: 860px) 90vw, 420px" width={840} height={840} loading="eager" />
+        <span class="photo-frame" aria-hidden="true"></span>
+      </div>
+      <div class="about-copy">
+        <h1 id="about-title" class="eyebrow" data-reveal="fade">{f.eyebrow}</h1>
+        <p class="name d1" data-reveal>{f.name}</p>
+        <p class="role d2" data-reveal>{f.role}</p>
+        <div class="about-body d3" data-reveal>
+          {paras(f.body).map((t) => <p set:html={t} />)}
+        </div>
+        {f.closing && <p class="closing d4" data-reveal set:html={inline(f.closing)} />}
+      </div>
+    </div>
+  </section>
+
+  <Close heading={home.close.heading} body={home.close.body} button={home.close.button} />
+</Base>
+
+<style>
+  .about {
+    position: relative;
+    padding: calc(var(--section) + 40px) 0 var(--section);
+    overflow: hidden;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(40px, 7vw, 110px);
+    align-items: center;
+  }
+
+  .photo { position: relative; max-width: 460px; }
+  .photo img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: calc(var(--radius) + 6px);
+    filter: saturate(0.9) contrast(1.02);
+  }
+
+  .photo-frame {
+    position: absolute;
+    inset: -14px 14px 14px -14px;
+    border: 1px solid rgba(2, 209, 253, 0.35);
+    border-radius: calc(var(--radius) + 10px);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .about-copy .eyebrow { font-size: 0.78rem; line-height: 1.6; letter-spacing: 0.24em; }
+  .name { margin: 0; font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.03em; }
+  .role { margin: 0.6rem 0 2rem; color: var(--steel); font-size: 1.15rem; }
+  .about-body { color: var(--text-2); font-size: 1.12rem; max-width: 40rem; }
+  .closing { margin-top: 1.6rem; padding-left: 18px; border-left: 2px solid var(--accent); color: var(--text); max-width: 38rem; }
+
+  @media (max-width: 860px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .photo { max-width: 360px; }
+  }
+</style>

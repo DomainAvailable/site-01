@@ -1,0 +1,78 @@
+[
+  {
+    "id": "counterswarm",
+    "name": "Counterswarm",
+    "subtitle": "Full Infrastructure Managed Service",
+    "slug": "full-infrastructure-managed-service",
+    "stages": ["collect", "correct", "protect"],
+    "form": "managed",
+    "script": "counterswarm",
+    "next": []
+  },
+  {
+    "id": "fortify-discovery",
+    "name": "Counterswarm: Discovery",
+    "subtitle": "CMDB and Vulnerability Assessment",
+    "slug": "cmdb-and-vulnerability-assessment",
+    "stages": ["collect"],
+    "form": "project",
+    "graphic": [
+      ["partial"],
+      ["discovered"],
+      ["discovered", "mapped"],
+      ["discovered", "mapped", "vulns"],
+      ["discovered", "mapped", "vulns", "plan"]
+    ],
+    "next": ["fortify", "counterswarm"]
+  },
+  {
+    "id": "fortify",
+    "name": "Counterswarm: Fortify",
+    "subtitle": "Tech Debt and Vulnerability Catch-up",
+    "slug": "tech-debt-and-vulnerability-catch-up",
+    "stages": ["correct"],
+    "form": "project",
+    "script": "fortify",
+    "next": ["counterswarm"]
+  },
+  {
+    "id": "keymaster-discovery",
+    "name": "Keymaster Discovery",
+    "subtitle": "Identity and Trust Assessment",
+    "slug": "identity-and-trust-assessment",
+    "stages": ["collect"],
+    "form": "project",
+    "graphic": [
+      ["discovered", "mapped", "focus-certs"],
+      ["discovered", "mapped", "focus-identity"],
+      ["discovered", "mapped", "focus-identity", "accounts"],
+      ["discovered", "mapped", "focus-certs", "crypto"],
+      ["discovered", "mapped", "vulns-identity", "plan"]
+    ],
+    "next": ["fortify", "consulting"]
+  },
+  {
+    "id": "counterswarm-rescue",
+    "name": "Counterswarm Rescue",
+    "subtitle": "Incident Recovery and Rebuild",
+    "slug": "incident-recovery-and-rebuild",
+    "stages": ["collect", "correct"],
+    "form": "emergency",
+    "script": "rescue",
+    "next": ["counterswarm", "fortify"]
+  },
+  {
+    "id": "consulting",
+    "name": "Consulting",
+    "subtitle": "Architecture, Engineering and Fractional Leadership",
+    "slug": "consulting",
+    "stages": ["collect", "correct", "protect"],
+    "form": "consulting",
+    "graphic": [
+      ["discovered", "mapped", "focus-design"],
+      ["discovered", "mapped", "focus-build"],
+      ["discovered", "mapped", "focus-all"]
+    ],
+    "next": []
+  }
+]
