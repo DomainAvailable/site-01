@@ -18,6 +18,7 @@ concurrency:
 
 env:
   SITE: stabyl
+  DOMAIN: stabyl.ai
 
 jobs:
   release:
@@ -33,6 +34,9 @@ jobs:
           client-id: ${{ vars.AZURE_CLIENT_ID_PROD }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Bind the bare domain and read its ownership token
+        run: echo "APEX_TOKEN=$(bash scripts/apex-token.sh "rg-web-${SITE}-prod" "swa-${SITE}-prod" "$DOMAIN")" >> "$GITHUB_ENV"
 
       - name: What-if (recorded in the run summary)
         run: |

@@ -6,11 +6,15 @@ param location = 'eastus2'
 param sku = 'Standard'
 param previewEnvironments = false
 
-// On since Namecheap points stabyl.ai at the Azure name servers (2026-12-21). The site uses www only.
+// On since Namecheap points stabyl.ai at the Azure name servers (2026-12-21). The site address is www.
 param enableCustomDomain = true
 param customDomains = [
   'www.stabyl.ai'
 ]
+
+// The bare domain redirects to www through the "default domain" setting (docs/infrastructure.md).
+param enableApexDomain = true
+param apexToken = readEnvironmentVariable('APEX_TOKEN', '')
 
 // Azure DNS for stabyl.ai, registered at Namecheap.
 param enableDnsZone = true
