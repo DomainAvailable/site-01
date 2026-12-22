@@ -47,6 +47,7 @@ There is no uptime alert or analytics yet.
 | Symptom | Likely cause and fix |
 |---|---|
 | Release fails at "Bind the bare domain" | Azure gave no ownership token. Re-run the job. The site stays as it was. |
+| "Deploy infrastructure" runs for more than two minutes | See what Azure is doing: `az deployment group list --subscription <id> -g rg-web-stabyl-prod -o table`, then `az deployment operation group list` with `-n <deployment>`. A `Forbidden` message on an operation status means that the identity cannot read the progress; the change itself may be complete. |
 | Release fails at "Deploy infrastructure" | Read the error in the run. The site step has not run, so visitors see the old version. |
 | Preview deploy fails on environment count | The Free plan allows three previews, staging included. Close an old pull request. |
 | Preview has no Azure access | The pull request comes from a fork, or the OIDC subject in `infra/bootstrap/identities.bicep` no longer matches the repository. |

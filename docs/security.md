@@ -10,22 +10,22 @@
 
 Azure Static Web Apps creates, installs and renews the certificates. It offers no choice of key type or certificate authority on managed certificates.
 
-Measured 2026-12-21 on the production app's Azure name:
+Measured 2026-12-21 on `www.stabyl.ai`:
 
 | Part | Value |
 |---|---|
 | Site key | RSA 2048 |
-| Certificate authorities in the chain | RSA 4096, signed with SHA-384 |
+| Certificate authorities in the chain | RSA 2048: GeoTrust TLS RSA CA G1, DigiCert Global Root G2 |
 | Protocols | TLS 1.2 and 1.3. TLS 1.0 and 1.1 are refused. |
 | Key exchange on TLS 1.3 | X25519MLKEM768, a post-quantum hybrid |
 
-`www.stabyl.ai` and `stabyl.ai` get certificates of their own, which can come from another authority. `./scripts/check-domain.ps1` prints every key in each chain and fails on a P-256 authority.
+The protocol and key exchange rows were measured on the app's Azure name. `stabyl.ai` gets a certificate of its own, and a renewal can come from another authority. `./scripts/check-domain.ps1` prints every key in each chain and fails on a P-256 authority.
 
 ### What the 2026 announcements mean here
 
 | Announcement | Effect on this site |
 |---|---|
-| [Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/) and [Edge](https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/), 2026-12-03 and 04: from 2027-03-15 they stop trusting certificate authorities with ECDSA P-256 keys | The measured chain is RSA, so it is not affected. Check the two domain certificates. |
+| [Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/) and [Edge](https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/), 2026-12-03 and 04: from 2027-03-15 they stop trusting certificate authorities with ECDSA P-256 keys | The chain is RSA, so it is not affected. Check `stabyl.ai` once it is bound. |
 | [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final), 2026-10-27: RSA and elliptic curve algorithms deprecated after 2030 and disallowed after 2035 (dates as reported by secondary sources) | The RSA site key is allowed today and has to be replaced by a post-quantum certificate in time. |
 | [NIST statement](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security), 2026-12-03: a faster timeline is coming | Dates may move earlier. No date is published yet. |
 
