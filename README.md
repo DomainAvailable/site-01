@@ -113,18 +113,15 @@ Known noise: `properties.stableInboundIP` and `properties.trafficSplitting` alwa
 7. Give Claude Code a fine-grained token for this repository only: Contents, Pull requests, Workflows and Issues read/write; nothing else.
 8. First release: merge the initial commit to `main` and approve it. That creates both Static Web Apps. Previews work from then on.
 
-## Custom domain
+## Domain and DNS
 
-`stabyl.ai` stays off until Matt confirms the domain transfer. Then set `enableCustomDomain = true` in `infra/site/prod.bicepparam` and release. The apex validates with a TXT record, `www` with a CNAME.
+`stabyl.ai` is registered at Namecheap. `infra/site/dns.bicep` holds its Azure DNS zone, with the Fastmail mail records. Change DNS there, not in the portal: a release resets the records it manages.
 
-## DNS
+The production site uses `www.stabyl.ai` only. Staging and previews keep their Azure names.
 
-`infra/site/dns.bicep` holds an Azure DNS zone for `stabyl.ai`, off by default (`enableDnsZone` in `prod.bicepparam`). Order of work when the domain transfer is done:
-
-1. List every record the domain has today, mail records especially.
-2. Switch on `enableDnsZone`, and `fastmailRecords` if mail runs on Fastmail. Add any other records to `dns.bicep`. Release.
-3. Point the registrar at the zone's name servers (release output `nameServers`).
-4. Switch on `enableCustomDomain`. Release.
+1. Release the zone with the mail records (`enableDnsZone`, `fastmailRecords`).
+2. Set the zone's name servers at Namecheap (release output `nameServers`).
+3. When public DNS shows them, set `enableCustomDomain = true` in `infra/site/prod.bicepparam` and release. That adds the `www` record and binds it to the site.
 
 ## Backup
 

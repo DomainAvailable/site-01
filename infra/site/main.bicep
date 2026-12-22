@@ -17,10 +17,10 @@ param sku string
 @description('Allow preview environments (pull requests, staging branch). Off for production.')
 param previewEnvironments bool
 
-@description('Bind custom domains. Keep off until the stabyl.ai transfer is confirmed by Matt.')
+@description('Bind custom domains. Also adds the www record. Keep off until the registrar uses the Azure name servers.')
 param enableCustomDomain bool = false
 
-@description('Custom domain names to bind when enableCustomDomain is true. Apex first.')
+@description('Subdomains to bind when enableCustomDomain is true, for example www. Validated by CNAME.')
 param customDomains array = []
 
 @description('Create the Azure DNS zone (production only). Its name servers go to the registrar.')
@@ -58,21 +58,21 @@ module dns 'dns.bicep' = if (enableDnsZone && stage == 'prod') {
   name: 'dns-${siteName}'
   params: {
     zoneName: dnsZoneName
-    staticSiteId: swa.id
     staticSiteHostname: swa.properties.defaultHostname
+    webRecord: enableCustomDomain
     fastmailRecords: fastmailRecords
     dmarc: dmarc
   }
 }
 
-// Apex domains validate with a TXT record; subdomains with a CNAME to the default hostname.
+// Validated through the www CNAME, so the registrar must already use the zone's name servers.
 @batchSize(1)
 resource domains 'Microsoft.Web/staticSites/customDomains@2024-04-01' = [
-  for (domain, i) in (enableCustomDomain ? customDomains : []): {
+  for domain in (enableCustomDomain ? customDomains : []): {
     parent: swa
     name: domain
     properties: {
-      validationMethod: i == 0 ? 'dns-txt-token' : 'cname-delegation'
+      validationMethod: 'cname-delegation'
     }
     dependsOn: [dns]
   }

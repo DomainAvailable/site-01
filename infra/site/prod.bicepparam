@@ -6,16 +6,16 @@ param location = 'eastus2'
 param sku = 'Standard'
 param previewEnvironments = false
 
-// Switch on only after Matt confirms the stabyl.ai transfer is complete.
+// Switch on after Namecheap points stabyl.ai at the Azure name servers. The site uses www only.
 param enableCustomDomain = false
 param customDomains = [
-  'stabyl.ai'
   'www.stabyl.ai'
 ]
 
-// Azure DNS for stabyl.ai. Switch on before the registrar's name servers move to Azure.
-param enableDnsZone = false
+// Azure DNS for stabyl.ai, registered at Namecheap.
+param enableDnsZone = true
 param dnsZoneName = 'stabyl.ai'
-// Confirm stabyl.ai mail runs on Fastmail before switching on.
-param fastmailRecords = false
-param dmarc = ''
+// Mail runs on Fastmail (Matt, 2026-12-21).
+param fastmailRecords = true
+// Monitor only: receivers take no action on mail that fails.
+param dmarc = 'v=DMARC1; p=none;'
