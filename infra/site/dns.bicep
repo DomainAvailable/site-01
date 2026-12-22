@@ -1,14 +1,14 @@
 // Azure DNS zone for the site's domain. Production only.
 // Before pointing the registrar at these name servers, copy every record the domain uses today.
-// Mail must keep working: the Fastmail records below are off until Matt confirms the mail setup.
+// The website uses www only (Matt, 2026-12-21). The bare domain has no website record.
 
 param zoneName string
 
-@description('Resource ID of the production Static Web App, for the apex alias.')
-param staticSiteId string
-
 @description('Default hostname of the production Static Web App, for www.')
 param staticSiteHostname string
+
+@description('Add the www record that points at the production Static Web App.')
+param webRecord bool = false
 
 @description('Add Fastmail MX, SPF and DKIM records.')
 param fastmailRecords bool = false
@@ -24,18 +24,7 @@ resource zone 'Microsoft.Network/dnsZones@2018-05-01' = {
   }
 }
 
-resource apex 'Microsoft.Network/dnsZones/A@2018-05-01' = {
-  parent: zone
-  name: '@'
-  properties: {
-    TTL: 3600
-    targetResource: {
-      id: staticSiteId
-    }
-  }
-}
-
-resource www 'Microsoft.Network/dnsZones/CNAME@2018-05-01' = {
+resource www 'Microsoft.Network/dnsZones/CNAME@2018-05-01' = if (webRecord) {
   parent: zone
   name: 'www'
   properties: {
@@ -52,13 +41,13 @@ resource mx 'Microsoft.Network/dnsZones/MX@2018-05-01' = if (fastmailRecords) {
   properties: {
     TTL: 3600
     MXRecords: [
-      { preference: 10, exchange: 'in1-smtp.messagingengine.com' }
-      { preference: 20, exchange: 'in2-smtp.messagingengine.com' }
+      { preference: 10, exchange: 'us1-smtp.messagingengine.com' }
+      { preference: 20, exchange: 'us2-smtp.messagingengine.com' }
     ]
   }
 }
 
-// One TXT record set at the apex. Static Web Apps apex validation adds its token here too.
+// One TXT record set at the apex. Any other apex TXT value must be added here, or a release removes it.
 resource apexTxt 'Microsoft.Network/dnsZones/TXT@2018-05-01' = if (fastmailRecords) {
   parent: zone
   name: '@'
