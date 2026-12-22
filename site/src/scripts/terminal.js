@@ -3,11 +3,14 @@
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const STOP = Symbol('stop');
+// Scene 1: time to read after each paragraph, and before scene 2 starts.
+const READ_PAUSE = 7000;
+const LAST_PAUSE = 10000;
 
 // Scene 2. Each step: msg (typed), tool (name, args, spinner time, result lines), or pause.
 // Result lines: plain strings, or [text, className] pairs.
 const GOAL_STEPS = [
-  { msg: "Goal set. I'll keep working until every server in servers.txt is confirmed. First, a look at the project folder." },
+  { msg: "Goal set. I'll keep working until every server in servers.txt is confirmed. First, a look at the project folder.", hold: 5000 },
   { tool: 'List', args: '.', ms: 600, out: ['SysinternalsSuite\\  SentinelOneInstaller_windows_64bit.exe  SentinelOneInstaller_windows_32bit.exe  servers.txt'] },
   { tool: 'Read', args: 'servers.txt', ms: 500, out: ['100 lines · APP-SQL01, APP-SQL02, APP-WEB01 … WEB-PRD24'] },
   { tool: 'PowerShell', args: '$AdminCred.UserName', ms: 500, out: ['CORP\\svc-deploy'] },
@@ -177,11 +180,11 @@ for (const fig of document.querySelectorAll('[data-term]')) {
         for (let i = 0; i < intro.length; i++) {
           const t = add(el('p', 't-text'));
           await type(t, intro[i], 50);
-          await wait(1800);
-          if (i === 1) { tree(); await wait(2200); }
+          const last = i === intro.length - 1;
+          await wait(last ? LAST_PAUSE : READ_PAUSE);
+          if (i === 1) { tree(); await wait(READ_PAUSE); }
         }
         if (fast) return;
-        await wait(5000);
         return play(1);
       }
 
@@ -205,7 +208,7 @@ for (const fig of document.querySelectorAll('[data-term]')) {
           line.append(text);
           add(line, block);
           await type(text, step.msg, 110);
-          await wait(500);
+          await wait(step.hold ?? 500);
           continue;
         }
         const line = el('div', 't-line');

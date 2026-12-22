@@ -21,10 +21,10 @@
       "heading": "An agent alone is not enough.",
       "body": "An agent with a goal and a credential can do a great deal, including a great deal of damage. Running a client's estate takes more: guardrails, controlled access to tools, logging, safety checks, memory, a way for agents to work together, and above all the knowledge an experienced engineer brings to every change.\n\nThe Stabyl Framework supplies all of it. Each client runs in its own isolated cell, with no shared console, credentials or services. Select any component to learn what it does.",
       "people": [
-        "Stabyl engineers: Senior engineers and architects direct the agents, approve changes, and review the work. Every client has a named engineer and a backup.",
-        "Client reports: Clients see the results as reports built from the CMDB and the action log, so every claim traces back to evidence."
+        "Stabyl engineers: Senior engineers and architects direct the agents, approve changes, and review the work. Every client has a named engineer and a backup."
       ],
       "control": [
+        "Console: Lets engineers monitor, control and engage with every action in the environment. They can watch agents live, interact in a session, and take over an agent's screen control.",
         "Orchestrator: Plans the work, queues tasks, and assigns them to the right agent. It lets agents hand work to one another and keeps long jobs running through failures and restarts.",
         "Goal loop: Every objective has success criteria, a retry budget, and rules for when to stop and ask a person. Agents keep working until the criteria are met or the rules say to escalate.",
         "Verifier: Checks finished work against the evidence, not against the agent's own report. A patch counts as done only when the vulnerability is no longer detected."
@@ -40,7 +40,9 @@
       "tools": [
         "Tool servers: The connectors agents use to reach Windows, Linux, virtualization, storage, network and cloud systems. Each one is built on standard, proven libraries.",
         "Access broker: Controls how and when agents connect to client systems. It enforces login limits, so agents can never lock out an account.",
-        "Credential vault: Holds every credential. Tools fetch credentials directly, so an agent never sees a password and a password never lands in a log."
+        "Credential vault: Holds every credential. Tools fetch credentials directly, so an agent never sees a password and a password never lands in a log.",
+        "Remote control: Lets agents operate desktops through RDP and VNC. They can work at the console of a broken server, or on other systems that need a screen and tools.",
+        "Jump server pool: A pool of ephemeral servers where agents can install other tools, such as remote control and special administration tools. Agents also use them to browse web-based tools such as iDRAC, iLO, CIMC and VMware vCenter."
       ],
       "knowledge": [
         "Knowledge library: How Stabyl's engineers do the work: role definitions, process documents and how-to guides. Agents search it before they act.",
@@ -49,7 +51,7 @@
       ],
       "records": [
         "Action log: An append-only record of every tool call and result, written outside the agent's control and before the action runs.",
-        "Chat transcripts: The full conversation of every agent, kept for review.",
+        "Session recordings: Every activity an agent takes is recorded, and engineers can join a session live. Recordings include the chat transcript and full screen recordings of anything the agent controls graphically.",
         "Automated audits: Transcripts are checked against the right process, so a skipped step or a weakened guardrail is caught."
       ],
       "estate": [
@@ -62,10 +64,10 @@
       "heading": "An engineering team, built from agents.",
       "body": "The framework gives Stabyl AI agents with the knowledge of the roles a company would normally staff. Each agent specializes in its own area. Each one works issues from a queue, just like an engineer, and keeps a chat you can talk to it through. It has access to the knowledge a human engineer would, keeps its own memory, and talks to the other agents. It also takes time to think about how to make things better, and about the problems that might come up next.",
       "badges": [
-        "Derek | Windows Engineer | Active Directory, Group Policy, certificate services, Windows Server patching",
-        "Tyler | Linux Engineer | Distributions, package management, configuration management, hardening",
+        "Derek | Windows Engineer | Active Directory, Group Policy, certificate services, Windows Server",
+        "Tyler | Linux Engineer | Redhat, Ubuntu/Debian, patching",
         "Hector | Storage Engineer | SAN and NAS arrays, backup and replication, capacity",
-        "Sofia | Cloud Engineer | AWS, Azure and Google Cloud accounts, landing zones, cloud security posture",
+        "Sofia | Cloud Engineer | AWS, Azure and Google Cloud, Kubernetes, landing zones",
         "Jamal | Network Engineer | Switching, routing, firewalls, VPN, segmentation",
         "Priya | Observability Engineer | Monitoring, logging, alerting, health checks after change",
         "Victor | Security Engineer | Vulnerability management, identity security, hardening baselines",
@@ -74,13 +76,14 @@
       "badge-tag": "AI agent",
       "flip": "Select a badge to see its specialties.",
       "scale-heading": "One key difference.",
-      "scale-body": "Stabyl can start a hundred of them at once, so many tasks run in parallel.",
+      "scale-body": "Stabyl can start a hundred engineers at a time, running many tasks in parallel.",
       "scale-button": "Start 100 agents"
     },
     "guardrails": {
       "eyebrow": "Guardrails",
       "heading": "Protection at every step.",
       "body": "Every action an agent takes passes through the same layers of protection, in the same order, every time.",
+      "hint": "Select a layer to turn it over.",
       "items": [
         "Harness: The agent harness holds the rules the agent operates by, in every action. It protects against prompt injection by treating all input as adversarial.",
         "Tool access control: The tools an agent uses to reach systems, such as connecting to a Windows server or controlling a VMware console, include an authorization layer. It confirms the agent is allowed that access at that time.",

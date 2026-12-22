@@ -1,5 +1,6 @@
 ---
-// Guardrails: an agent's action passes four gates on its way to a system; logging and audits run under all of them.
+// Guardrails: an agent's action passes four gates, top to bottom, on its way to a system.
+// Logging and audits sit below. Every layer is a card that turns over to show its text.
 // Items come from the vault as "Label: text", gates first, then the two record layers.
 import { paras, labelled } from '../../lib/content.js';
 const { s } = Astro.props;
@@ -15,49 +16,54 @@ const logLines = ['input checked against the rules', 'access allowed for this ta
       <p class="eyebrow" data-reveal="fade">{s.eyebrow}</p>
       <h2 id="guard-title" data-reveal>{s.heading}</h2>
       <div class="lead d1" data-reveal>{paras(s.body).map((p) => <p set:html={p} />)}</div>
+      {s.hint && <p class="guard-hint d2" data-reveal>{s.hint}</p>}
     </div>
 
-    <div class="guard" data-guard data-reveal>
+    <div class="guard" data-guard>
       <div class="pipe">
-        <div class="end end-agent" aria-hidden="true"><span class="end-icon">◇</span>Agent</div>
+        <div class="end" aria-hidden="true"><span class="end-icon">◇</span>Agent</div>
         {
           gates.map((g, i) => (
             <>
               <span class="link" data-link={i} aria-hidden="true" />
-              <button type="button" class="gate" data-g={i} aria-pressed="false">
-                <span class="gate-n">{i + 1}</span>
-                <span class="gate-name">{g.label}</span>
+              <button type="button" class="card gate" data-g={i} aria-expanded="false">
+                <span class="card-inner">
+                  <span class="face front">
+                    <span class="gate-n">{i + 1}</span>
+                    <span class="gate-name">{g.label}</span>
+                    <span class="turn" aria-hidden="true">↻</span>
+                  </span>
+                  <span class="face back" aria-hidden="true">
+                    <span class="back-name">{g.label}</span>
+                    <span class="back-text">{g.text}</span>
+                  </span>
+                </span>
               </button>
             </>
           ))
         }
         <span class="link" data-link={gates.length} aria-hidden="true" />
-        <div class="end end-system" aria-hidden="true"><span class="end-icon">▣</span>System</div>
+        <div class="end" aria-hidden="true"><span class="end-icon">▣</span>System</div>
       </div>
 
       <div class="rails">
         {
           rails.map((r, i) => (
-            <button type="button" class:list={['rail', 'rail-' + i]} data-g={gates.length + i} aria-pressed="false">
-              <span class="gate-n">{gates.length + i + 1}</span>
-              <span class="gate-name">{r.label}</span>
-              {i === 0 && <span class="rail-log" data-log aria-hidden="true" />}
-              {i === 1 && <span class="rail-audit" data-audit aria-hidden="true">Waiting for transcript</span>}
+            <button type="button" class="card rail" data-g={gates.length + i} aria-expanded="false">
+              <span class="card-inner">
+                <span class="face front">
+                  <span class="gate-n">{gates.length + i + 1}</span>
+                  <span class="gate-name">{r.label}</span>
+                  <span class="turn" aria-hidden="true">↻</span>
+                  {i === 0 && <span class="rail-log" data-log aria-hidden="true" />}
+                  {i === 1 && <span class="rail-log rail-audit" data-audit aria-hidden="true">Waiting for transcript</span>}
+                </span>
+                <span class="face back" aria-hidden="true">
+                  <span class="back-name">{r.label}</span>
+                  <span class="back-text">{r.text}</span>
+                </span>
+              </span>
             </button>
-          ))
-        }
-      </div>
-
-      <div class="detail" aria-live="polite">
-        {
-          items.map((it, i) => (
-            <div class="detail-item" data-detail={i} hidden={i !== 0}>
-              <p class="detail-label">
-                <span class="gate-n">{i + 1}</span>
-                {it.label}
-              </p>
-              <p class="detail-text">{it.text}</p>
-            </div>
           ))
         }
       </div>
@@ -71,134 +77,127 @@ const logLines = ['input checked against the rules', 'access allowed for this ta
 </script>
 
 <style>
+  .guard-hint { margin-top: 1.2rem; color: var(--muted); font-size: 0.9rem; }
+
   .guard {
-    padding: clamp(20px, 3.4vw, 40px);
+    max-width: 820px;
+    margin: 0 auto;
+    padding: clamp(18px, 3.4vw, 40px);
     border: 1px solid var(--line);
     border-radius: 20px;
     background: rgba(10, 20, 36, 0.4);
   }
 
-  .pipe {
-    display: grid;
-    grid-template-columns: auto 1fr auto 1fr auto 1fr auto 1fr auto 1fr auto;
-    align-items: center;
-  }
+  .pipe { display: flex; flex-direction: column; align-items: center; }
 
-  .end {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    color: var(--text-2);
-    font-size: 0.82rem;
-    font-weight: 600;
-  }
+  .end { display: flex; align-items: center; gap: 12px; color: var(--text-2); font-size: 0.9rem; font-weight: 600; }
   .end-icon {
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     border: 1px solid var(--line-strong);
     border-radius: 12px;
     color: var(--accent);
     font-size: 1.2rem;
   }
 
-  .link {
-    position: relative;
-    height: 2px;
-    min-width: 14px;
-    background: var(--line-strong);
-    overflow: hidden;
-  }
+  .link { position: relative; width: 2px; height: 28px; background: var(--line-strong); }
   .link::after {
     content: '';
     position: absolute;
     inset: 0;
     background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.6s var(--ease);
     box-shadow: 0 0 8px var(--accent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.6s var(--ease);
   }
-  .link:global(.passed)::after { transform: scaleX(1); }
+  .link:global(.passed)::after { transform: scaleY(1); }
 
-  .gate, .rail {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    padding: 14px 12px;
-    border: 1px solid var(--line-strong);
-    border-radius: 12px;
-    background: #08101b;
+  /* Both faces share one grid cell, so a card is always tall enough for its text. */
+  .card {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
     color: var(--text);
     font: inherit;
+    text-align: left;
     cursor: pointer;
-    transition: border-color 0.3s, background 0.3s, box-shadow 0.3s, transform 0.3s var(--ease);
+    perspective: 1200px;
   }
-  .gate { width: clamp(96px, 11vw, 132px); text-align: center; }
-  .gate:hover, .rail:hover { border-color: rgba(2, 209, 253, 0.6); }
-  .gate:global(.passed) { border-color: rgba(2, 209, 253, 0.45); }
-  .gate[aria-pressed='true'], .rail[aria-pressed='true'] {
+  .gate { max-width: 560px; }
+  .card-inner { display: grid; height: 100%; transform-style: preserve-3d; transition: transform 0.6s var(--ease); }
+  .card[aria-expanded='true'] .card-inner { transform: rotateX(180deg); }
+
+  .face {
+    grid-area: 1 / 1;
+    display: flex;
+    min-width: 0;
+    padding: 16px 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: #08101b;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+  }
+  .front { flex-wrap: wrap; align-items: center; align-content: center; gap: 12px; }
+  .back { flex-direction: column; justify-content: center; gap: 4px; transform: rotateX(180deg); border-color: var(--accent); background: #0a1a2c; }
+
+  .card:hover .front { border-color: rgba(2, 209, 253, 0.6); }
+  .card:global(.passed) .front { border-color: rgba(2, 209, 253, 0.45); }
+  .card:global(.active) .front {
     border-color: var(--accent);
-    background: rgba(2, 209, 253, 0.1);
+    background: #0a1c2a;
     box-shadow: 0 0 0 4px rgba(2, 209, 253, 0.08), 0 10px 30px rgba(2, 209, 253, 0.12);
-    transform: translateY(-3px);
   }
 
   .gate-n {
     display: inline-grid;
     place-items: center;
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.06);
     color: var(--text-2);
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     font-weight: 600;
   }
-  [aria-pressed='true'] .gate-n, .detail-label .gate-n { background: var(--accent); color: #04060a; }
-  .gate-name { font-size: 0.86rem; font-weight: 600; line-height: 1.25; }
+  .card:global(.active) .gate-n { background: var(--accent); color: #04060a; }
+  .gate-name { flex: 1; font-size: 1rem; font-weight: 600; line-height: 1.25; }
+  .turn { color: var(--accent); opacity: 0.7; }
+
+  .back-name { color: var(--accent); font-size: 0.86rem; font-weight: 600; }
+  .back-text { color: var(--text-2); font-size: 0.92rem; line-height: 1.5; }
 
   .rails {
     display: grid;
-    grid-template-columns: 1.6fr 1fr;
+    grid-template-columns: 1.4fr 1fr;
     gap: 14px;
-    margin-top: 26px;
-    padding-top: 26px;
+    margin-top: 28px;
+    padding-top: 28px;
     border-top: 1px dashed var(--line-strong);
   }
-  .rail { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; text-align: left; padding: 14px 16px; }
-  .rail-log, .rail-audit {
-    display: block;
+  .rail .front { align-content: flex-start; }
+  .rail-log {
     width: 100%;
-    min-height: 4.8em;
-    margin-top: 4px;
+    min-height: 6.4em;
     color: var(--muted);
     font-family: var(--mono);
     font-size: 0.74rem;
     line-height: 1.6;
     white-space: pre-line;
   }
-  .rail-audit { min-height: 0; }
   .rail-audit:global(.ok) { color: #5fd6a0; }
 
-  .detail { margin-top: 26px; min-height: 7.5em; }
-  .detail-label { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 1.1rem; font-weight: 600; }
-  .detail-text { margin: 0; max-width: 46rem; color: var(--text-2); }
-  .detail-item:not([hidden]) { animation: d-in 0.35s var(--ease); }
-  @keyframes d-in { from { opacity: 0; transform: translateY(6px); } }
-
-  @media (max-width: 860px) {
-    .pipe { grid-template-columns: 1fr; justify-items: center; }
-    .link { width: 2px; height: 22px; min-width: 0; }
-    .link::after { transform: scaleY(0); transform-origin: top; }
-    .link:global(.passed)::after { transform: scaleY(1); }
-    .gate { width: min(100%, 280px); flex-direction: row; justify-content: flex-start; }
-    .end { flex-direction: row; gap: 10px; }
-    .end-icon { width: 38px; height: 38px; }
+  @media (max-width: 700px) {
     .rails { grid-template-columns: 1fr; }
+    .rail-audit { min-height: 1.6em; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card-inner, .link::after { transition: none; }
   }
 </style>
