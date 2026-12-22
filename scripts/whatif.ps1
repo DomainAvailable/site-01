@@ -17,12 +17,17 @@ param(
   [Parameter(Mandatory)] [int]$PullRequest,
   [string]$Repo = 'DomainAvailable/site-01',
   [string]$Site = 'stabyl',
+  [string]$Domain = 'stabyl.ai',
   [switch]$NoComment
 )
 $ErrorActionPreference = 'Stop'
 
 $subscription = gh variable get AZURE_SUBSCRIPTION_ID -R $Repo
 if (-not $subscription) { throw 'Could not read AZURE_SUBSCRIPTION_ID from the repository variables.' }
+
+# The release workflow reads this token from Azure. Here the live DNS record is enough.
+$env:APEX_TOKEN = (Resolve-DnsName $Domain -Type TXT -ErrorAction SilentlyContinue).Strings |
+  Where-Object { $_ -and $_ -notmatch '=' } | Select-Object -First 1
 
 $root = Split-Path -Parent $PSScriptRoot
 $work = Join-Path ([IO.Path]::GetTempPath()) "whatif-pr$PullRequest-$([guid]::NewGuid().ToString('N').Substring(0,8))"

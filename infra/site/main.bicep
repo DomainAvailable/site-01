@@ -23,6 +23,12 @@ param enableCustomDomain bool = false
 @description('Subdomains to bind when enableCustomDomain is true, for example www. Validated by CNAME.')
 param customDomains array = []
 
+@description('Point the bare domain at the site, so it can redirect to www. The release workflow binds it.')
+param enableApexDomain bool = false
+
+@description('Ownership token for the bare domain. Set by scripts/apex-token.sh. Public once in DNS.')
+param apexToken string = ''
+
 @description('Create the Azure DNS zone (production only). Its name servers go to the registrar.')
 param enableDnsZone bool = false
 
@@ -60,6 +66,8 @@ module dns 'dns.bicep' = if (enableDnsZone && stage == 'prod') {
     zoneName: dnsZoneName
     staticSiteHostname: swa.properties.defaultHostname
     webRecord: enableCustomDomain
+    staticSiteId: enableApexDomain ? swa.id : ''
+    apexToken: apexToken
     fastmailRecords: fastmailRecords
     dmarc: dmarc
   }
