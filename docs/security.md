@@ -25,7 +25,7 @@ The protocol and key exchange rows were measured on the app's Azure name. `staby
 
 | Announcement | Effect on this site |
 |---|---|
-| [Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/) and [Edge](https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/), 2026-12-03 and 04: from 2027-03-15 they stop trusting certificate authorities with ECDSA P-256 keys | The chain is RSA, so it is not affected. Check `stabyl.ai` once it is bound. |
+| [Chrome](https://blog.google/security/keeping-https-connections-safe-in-chrome/) and [Edge](https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/), 2026-12-03 and 04: from 2027-03-15 they stop trusting certificate authorities with ECDSA P-256 keys | Both `www.stabyl.ai` and `stabyl.ai` use RSA chains, so they are not affected. |
 | [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final), 2026-10-27: RSA and elliptic curve algorithms deprecated after 2030 and disallowed after 2035 (dates as reported by secondary sources) | The RSA site key is allowed today and has to be replaced by a post-quantum certificate in time. |
 | [NIST statement](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security), 2026-12-03: a faster timeline is coming | Dates may move earlier. No date is published yet. |
 

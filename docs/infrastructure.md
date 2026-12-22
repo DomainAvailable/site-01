@@ -65,7 +65,7 @@ Both names are bound by scripts because a Bicep binding never finishes here. Azu
 
 1. **Binding.** `scripts/apex-token.sh` creates it on the first release and reads the ownership token.
 2. **DNS.** Bicep adds the alias record and the token.
-3. **Redirect.** Azure redirects every other name to the app's default domain. Azure documents this only as a portal setting: `swa-stabyl-prod`, Custom domains, select `www.stabyl.ai`, Set default. It is a one-time step for Matt. After it, the Azure name of the production app is expected to redirect too.
+3. **Redirect.** Azure redirects every other name to the app's default domain. Azure documents this only as a portal setting: `swa-stabyl-prod`, Custom domains, select `www.stabyl.ai`, Set default. Set 2026-12-21, and it survived the next release. The Azure name of the production app redirects too.
 
 If the production app is ever rebuilt, step 3 has to be done again. `./scripts/check-domain.ps1` checks the result.
 
