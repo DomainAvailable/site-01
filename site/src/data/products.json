@@ -2,7 +2,7 @@
   {
     "id": "counterswarm",
     "name": "Counterswarm",
-    "subtitle": "Full Infrastructure Managed Service",
+    "subtitle": "Full Secure Infrastructure Managed Service",
     "slug": "full-infrastructure-managed-service",
     "stages": ["collect", "correct", "protect"],
     "form": "managed",
