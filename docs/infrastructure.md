@@ -8,13 +8,15 @@
 | `stabyl.ai` DNS zone | `rg-web-stabyl-prod` | All public DNS for the domain, mail included |
 | `id-web-stabyl-prod` | `rg-web-stabyl-prod` | Identity for releases |
 | `id-web-stabyl-ci` | `rg-web-stabyl-prod` | Identity for previews and staging |
+| `stabylfiles` storage account | `rg-web-stabyl-prod` | Private files shared by signed link ([shared-files.md](shared-files.md)) |
+| `log-files-stabyl-prod` | `rg-web-stabyl-prod` | Record of opened links |
 | `swa-stabyl-nonprod` (Free) | `rg-web-stabyl-nonprod` | Staging and pull request previews |
 
 Region `eastus2`. Tenant, subscription and client IDs are GitHub repository variables. There are no stored cloud secrets: GitHub signs in with OIDC, and each run fetches its deployment token from Azure.
 
 | Path | What it does | Who runs it |
 |---|---|---|
-| `infra/site/` | Static Web Apps, DNS, domains | The release workflow |
+| `infra/site/` | Static Web Apps, DNS, domains, file storage | The release workflow |
 | `infra/bootstrap/` | Resource groups, identities, roles | Matt, by hand |
 | `scripts/bind-www.sh` | Binds `www` | The release workflow |
 | `scripts/apex-token.sh` | Binds the bare domain and reads its token | The release workflow |
@@ -78,7 +80,8 @@ Azure issues and renews the certificates. Renewal needs the names to keep resolv
 | `swa-stabyl-prod`, Standard | USD 9 |
 | `swa-stabyl-nonprod`, Free | USD 0 |
 | DNS zone | USD 0.50 plus queries |
-| **Total** | **about USD 9.50** |
+| Shared files and their log | Under USD 1 expected |
+| **Total** | **about USD 10** |
 
 Standard includes 100 GB of bandwidth a month, then about USD 0.20 per GB.
 
@@ -92,6 +95,9 @@ Standard includes 100 GB of bandwidth a month, then about USD 0.20 per GB.
    az account set --subscription <subscription>
    az provider register --namespace Microsoft.Web --wait
    az provider register --namespace Microsoft.Network --wait
+   az provider register --namespace Microsoft.Storage --wait
+   az provider register --namespace Microsoft.OperationalInsights --wait
+   az provider register --namespace Microsoft.Insights --wait
    az deployment sub create --location eastus2 --template-file infra/bootstrap/main.bicep --parameters infra/bootstrap/stabyl.bicepparam
    ```
 

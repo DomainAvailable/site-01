@@ -4,6 +4,7 @@ Newest first. Add a row for each lasting choice, with its reason. When a choice 
 
 | Date | Decision | Reason | By |
 |---|---|---|---|
+| 2026-12-25 | Private files are shared from Azure Blob Storage: one container and one signed link per recipient, tied to a stored access policy | Each link can be extended or revoked alone. Links signed with an Entra login end after 7 days. Azure Files adds nothing for downloads | Matt, Claude Code |
 | 2026-12-21 | Documentation lives in this repository: `CLAUDE.md` plus `docs/` | Future sessions load it with the code, and it changes in the same pull request | Matt, Claude Code |
 | 2026-12-21 | `stabyl.ai` redirects to `www.stabyl.ai` through Azure's default domain setting | One address for search and links. Built in, keeps the path, no extra service. Cost: one manual portal step | Matt |
 | 2026-12-21 | Scripts in the release workflow bind `www` and the bare domain, not Bicep | The first `www` release hung: Bicep needs a subscription-level read that the release identity does not have. The bare domain also needs a token Bicep cannot read. Scripts avoid wider access | Claude Code |
