@@ -136,13 +136,11 @@ try {
       Get-Share | ForEach-Object { $names[$_.name] = $_.metadata.recipient }
       $id = Invoke-Az resource show --subscription $subscription -g $ResourceGroup -n $Workspace --resource-type Microsoft.OperationalInsights/workspaces --query properties.customerId -o tsv
       $query = 'StorageBlobLogs | where OperationName == "GetBlob" and AuthenticationType == "SAS" and toint(StatusCode) in (200, 206) | extend p = split(ObjectKey, "/") | summarize First = min(TimeGenerated), Last = max(TimeGenerated), Requests = count(), Addresses = dcount(tostring(split(CallerIpAddress, ":")[0])) by Container = tostring(p[2]), File = tostring(p[3]) | order by Last desc'
-      $body = New-TemporaryFile
-      try {
-        @{ query = $query; timespan = 'P90D' } | ConvertTo-Json | Set-Content $body
-        $table = (Invoke-Az rest --method post --url "https://api.loganalytics.io/v1/workspaces/$id/query" --resource https://api.loganalytics.io --headers Content-Type=application/json --body "@$body" -o json | ConvertFrom-Json).tables[0]
-      } finally { Remove-Item $body }
+      # The token must come from the site's tenant, which may not be the one az uses by default.
+      $token = Invoke-Az account get-access-token --subscription $subscription --resource https://api.loganalytics.io --query accessToken -o tsv
+      $table = (Invoke-RestMethod -Method Post -Uri "https://api.loganalytics.io/v1/workspaces/$id/query" -Headers @{ Authorization = "Bearer $token" } -ContentType 'application/json' -Body (@{ query = $query; timespan = 'P90D' } | ConvertTo-Json)).tables[0]
       $table.rows | Where-Object { $names[$_[0]] } | ForEach-Object {
-        [pscustomobject]@{ Recipient = $names[$_[0]]; File = $_[1]; First = $_[2]; Last = $_[3]; Requests = $_[4]; Addresses = $_[5] }
+        [pscustomobject]@{ Recipient = $names[$_[0]]; File = $_[1]; First = ([datetime]$_[2]).ToLocalTime(); Last = ([datetime]$_[3]).ToLocalTime(); Requests = $_[4]; Addresses = $_[5] }
       } | Format-Table -AutoSize
     }
   }
