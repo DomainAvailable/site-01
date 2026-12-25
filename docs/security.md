@@ -4,6 +4,7 @@
 
 - Static files only: no server code, database, forms, cookies or third-party scripts.
 - The headers in `site/public/staticwebapp.config.json` set a strict Content Security Policy, HSTS for one year with subdomains, no framing, and no browser features the site does not use. HSTS means any future name under `www.stabyl.ai` must use HTTPS.
+- Shared files sit in a separate storage account with anonymous access off ([shared-files.md](shared-files.md)). A signed link works for anyone who has it.
 - No cloud secrets are stored. See "Why the release gate holds" in [infrastructure.md](infrastructure.md).
 
 ## Certificate and encryption

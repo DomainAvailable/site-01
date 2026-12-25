@@ -36,6 +36,9 @@ param fastmailRecords bool = false
 
 param dmarc string = ''
 
+@description('Storage account for files shared by signed link (production only). Empty leaves it out.')
+param fileStorageName string = ''
+
 resource swa 'Microsoft.Web/staticSites@2024-04-01' = {
   name: 'swa-${siteName}-${stage}'
   location: location
@@ -67,6 +70,16 @@ module dns 'dns.bicep' = if (enableDnsZone && stage == 'prod') {
     apexToken: apexToken
     fastmailRecords: fastmailRecords
     dmarc: dmarc
+  }
+}
+
+module files 'files.bicep' = if (!empty(fileStorageName) && stage == 'prod') {
+  name: 'files-${siteName}'
+  params: {
+    siteName: siteName
+    stage: stage
+    location: location
+    storageAccountName: fileStorageName
   }
 }
 

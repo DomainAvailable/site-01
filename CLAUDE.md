@@ -11,6 +11,7 @@ The working repository is `C:\Dev\stabyl-website`. A copy of this file under One
 | Change text, pages, graphics or products | [docs/updating-the-site.md](docs/updating-the-site.md) |
 | Release, roll back, check health, fix a failure | [docs/operations.md](docs/operations.md) |
 | Change Azure, DNS, domains or access | [docs/infrastructure.md](docs/infrastructure.md) |
+| Share a private file by link | [docs/shared-files.md](docs/shared-files.md) |
 | Certificates, encryption, DNSSEC | [docs/security.md](docs/security.md) |
 | Question or reverse a past choice | [docs/decisions.md](docs/decisions.md) |
 
@@ -24,7 +25,7 @@ The working repository is `C:\Dev\stabyl-website`. A copy of this file under One
 6. Set product names only in `site/src/data/products.json`.
 7. No inline script, `<style>` or `style=""`. The Content Security Policy blocks them and `npm run check` fails.
 8. Every animation starts when it is in view and shows its end state under reduced motion.
-9. This repository is public. Commit no secrets, client names, internal plans or known weaknesses. Those go in the Stabyl vault.
+9. This repository is public. Commit no secrets, client names, internal plans or known weaknesses. Those go in the Stabyl vault. The same goes for shared links and the names of the people who get them.
 10. Agents are AI. No page may present them as human employees. Make no security guarantees.
 11. Record each lasting decision in `docs/decisions.md`, and update the guide that a change makes wrong, in the same pull request.
 
