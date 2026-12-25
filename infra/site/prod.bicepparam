@@ -20,3 +20,6 @@ param dnsZoneName = 'stabyl.ai'
 param fastmailRecords = true
 // Monitor only: receivers take no action on mail that fails.
 param dmarc = 'v=DMARC1; p=none;'
+
+// Private files shared by signed link (docs/shared-files.md).
+param fileStorageName = 'stabylfiles'
